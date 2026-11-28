@@ -33,6 +33,10 @@ body.dark {
     background-color: var(--bg_dark) !important;
     color: #f8fafc;
 
+    header{
+        background-color: var(--bg_dark);
+    }
+
     .bottom-sheet-modal .modal-content {
         background: rgba(30, 41, 59, 0.7) !important;
         backdrop-filter: blur(15px);
@@ -60,9 +64,6 @@ body.dark {
     }
 
     .navbar {
-        background: #0f172a !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-
         .nav-link,
         .navbar-brand {
             color: #f8fafc;
