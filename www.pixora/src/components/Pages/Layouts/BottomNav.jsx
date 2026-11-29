@@ -21,7 +21,6 @@ const BottomNav = ({ page, user=null }) => {
     ].filter(Boolean);
     const managePhotosItems = [
         { id: 'myphotos', icon: <FaCamera size={20} />, label: 'My photos' },
-        { id: 'requests', icon: <FaEdit size={20} />, label: 'My Requests' },
         { id: 'likes', icon: <FaHeart size={20} />, label: 'My photos likes' },
         { id: 'galleries', icon: <MdPhotoLibrary size={20} />, label: 'My galleries' },
     ];
