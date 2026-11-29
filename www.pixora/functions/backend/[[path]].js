@@ -1,6 +1,6 @@
 export async function onRequest({ request, env }) {
   if (!env?.VITE_API_URL) {
-    return new Response(JSON.stringify({ error: 'API_ORIGIN is not configured.' }), {
+    return new Response(JSON.stringify({ error: 'VITE_API_ORIGIN is not configured.' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
     });
@@ -8,7 +8,7 @@ export async function onRequest({ request, env }) {
 
   const requestUrl = new URL(request.url);
   const path = requestUrl.pathname.slice('/backend'.length) || '/';
-  const targetUrl = new URL(`${path}${requestUrl.search}`, env.API_ORIGIN);
+  const targetUrl = new URL(`${path}${requestUrl.search}`, env.VITE_API_URL);
   const headers = new Headers(request.headers);
   headers.delete('host');
 
