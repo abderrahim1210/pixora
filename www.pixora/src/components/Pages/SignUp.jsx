@@ -63,8 +63,6 @@ export const SignUp = () => {
       }
       const res = await api.post('/register', payload);
       if (res.data.success) {
-        // Backend already called Auth::login() — invalidate the cache so the
-        // AuthProvider immediately sees the new authenticated user.
         await queryClient.invalidateQueries({ queryKey: ['user'] });
         Swal.fire({
           icon: "success",
@@ -73,6 +71,8 @@ export const SignUp = () => {
           timer: 2000,
           showConfirmButton: true,
         });
+        localStorage.setItem('token', res.data.token);
+        localStorage.setItem('user', JSON.stringify(res.data.user));
         navigate('/');
       } else {
         setError(res.data.message || 'Unable to create your account.');

@@ -23,9 +23,10 @@ export const Login = () => {
     try {
       const res = await api.post('/login', { email, password });
       if (res.data.success) {
-        // Invalidate the cached user so AuthProvider re-fetches the now-authenticated user.
         await queryClient.invalidateQueries({ queryKey: ['user'] });
         setError('');
+        localStorage.setItem('token', res.data.token);
+        localStorage.setItem('user', JSON.stringify(res.data.user));
         navigate('/');
       } else {
         setError(res.data.message || 'Invalid credentials');

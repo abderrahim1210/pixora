@@ -49,6 +49,8 @@ class RegisteredUserController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'User registered successfully',
+            'user'    => $user,
+            'token'   => $user->createToken('signup')->plainTextToken,
         ], 201);
     }
 }

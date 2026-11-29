@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthenticatedSessionController extends Controller
@@ -16,25 +18,21 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): JsonResponse
     {
-        $credentials = $request->only('email', 'password');
+        $user = User::where('email', $request->email)->first();
 
-        if (!Auth::attempt($credentials)) {
+        if (!$user || !Hash::check($request->password, $user->password)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Invalid email or password',
             ], 401);
         }
 
-        // Regenerate the session ID after login to prevent session fixation.
-        if ($request->hasSession()) {
-            $request->session()->regenerate();
-        }
-
         return response()->json([
             'success' => true,
             'message' => 'Login successful',
-            'user'    => Auth::user(),
-        ], 200);
+            'user'    => $user,
+            'token'   => $user->createToken('login')->plainTextToken,
+        ]);
     }
 
     /**
