@@ -113,13 +113,18 @@
   z-index: 1050 !important;
 }
 
-header{
+header {
   background-color: white;
 }
 
 .nav1,
 .nav2 {
   font-weight: bold;
+}
+
+.nav2 {
+  background-color: rgba(203, 203, 203, 0.196);
+  backdrop-filter: blur(10px);
 }
 
 .nav2 .nav-link {
