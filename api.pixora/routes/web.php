@@ -56,8 +56,6 @@ Route::get('/user', function (Request $request) {
     ]]);
 });
 
-// Login and logout are registered with proper middleware in routes/auth.php (required below).
-
 Route::get('/homepage', [Home::class, 'getAllPhotos'])->name('home');
 
 Route::post('/add_like', [LikeController::class, 'store']);

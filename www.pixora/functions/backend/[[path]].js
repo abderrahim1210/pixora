@@ -1,5 +1,5 @@
 export async function onRequest({ request, env }) {
-  if (!env?.API_ORIGIN) {
+  if (!env?.VITE_API_URL) {
     return new Response(JSON.stringify({ error: 'API_ORIGIN is not configured.' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },

@@ -46,7 +46,6 @@ const stopGlobalLoading = (config) => {
 let csrfCookieRequest;
 const stateChangingMethods = new Set(['post', 'put', 'patch', 'delete']);
 
-// Call this after logout to force a fresh CSRF token on the next mutating request
 export const resetCsrfToken = () => {
   csrfCookieRequest = undefined;
 };
