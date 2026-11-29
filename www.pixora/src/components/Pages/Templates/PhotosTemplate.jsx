@@ -4,15 +4,13 @@ import { Truncate } from '../Truncate'
 import { FaCrown } from 'react-icons/fa';
 import { BiChevronDown } from 'react-icons/bi';
 import ShowMoreButton from '../ShowMoreButton';
+import { slugiFy } from '../../Home/Home';
 
 const PhotosTemplate = ({ photos }) => {
     const [visibility, setVisibility] = useState(16);
 
     const showMore = () => {
         setVisibility(prev => prev + 16);
-    }
-    function slugiFy(text) {
-        return text.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-");
     }
     return (
         <>

@@ -78,7 +78,6 @@ export const Photo = (props) => {
                 setLoading(false);
             });
     }, [id]);
-    // console.log(photosEdits)
     const handleLike = async (photoid) => {
         try {
             const oldLiked = liked;
