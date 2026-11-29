@@ -237,11 +237,10 @@ function StepTwo({ next, prev, step, navigate, user, setUser }) {
                 className="form-check-input"
                 role="checkbox"
                 required
-                // checked={(prev) => !prev}
                 onChange={(e) => setUser({ ...user, aggres_condition: e.target.checked })}
               />{" "}
-              I agree to the <a href="#">Terms and Conditions</a> and{" "}
-              <a href="#">Privacy Policy</a>.
+              I agree to the <Link to="/legal/terms">Terms and Conditions</Link> and{" "}
+              <Link to="/legal/privacy">Privacy Policy</Link>.
             </label>
           </div>
           <div className="mt-2 mb-2">
