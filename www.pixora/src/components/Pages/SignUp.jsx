@@ -1,7 +1,8 @@
 import { api } from '../utils/api';
 import axios from 'axios';
 import React, { useEffect, useState } from "react";
-import { Link, redirect, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { FaCamera, FaGoogle, FaHeart, FaUsers } from "react-icons/fa";
 import { FaPhotoFilm } from "react-icons/fa6";
 import { MdPhoto, MdPhotoCamera } from "react-icons/md";
@@ -29,6 +30,7 @@ export const SignUp = () => {
     aggres_condition: false
   });
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const next = () => setStep((s) => s + 1);
   const prev = () => setStep((s) => s - 1);
   const [countries, setCountries] = useState([]);
@@ -59,8 +61,11 @@ export const SignUp = () => {
         birth_date: user.birth_date,
         aggres_condition: user.aggres_condition
       }
-      const res = await api.post('/register', payload, { withCredentials: true, withXSRFToken: true });
+      const res = await api.post('/register', payload);
       if (res.data.success) {
+        // Backend already called Auth::login() — invalidate the cache so the
+        // AuthProvider immediately sees the new authenticated user.
+        await queryClient.invalidateQueries({ queryKey: ['user'] });
         Swal.fire({
           icon: "success",
           title: "Sign up successfully",
@@ -68,7 +73,7 @@ export const SignUp = () => {
           timer: 2000,
           showConfirmButton: true,
         });
-        navigate('/login');
+        navigate('/');
       } else {
         setError(res.data.message || 'Unable to create your account.');
         showPixoraToast(`Error : ${res.data.message}`);

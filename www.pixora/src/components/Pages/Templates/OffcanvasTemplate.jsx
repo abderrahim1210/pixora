@@ -3,7 +3,7 @@ import { Offcanvas, Nav } from 'react-bootstrap';
 import { Home, Compass, Image, PlusSquare, User, Settings, LogOut, X, Images, LogIn, UserPlus } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { api } from '../../utils/api';
+import { api, resetCsrfToken } from '../../utils/api';
 import Spinner from '../Spinner';
 const OffcanvasTemplate = ({ user, page = 'home' }) => {
     const [show, setShow] = useState(false);
@@ -36,6 +36,7 @@ const OffcanvasTemplate = ({ user, page = 'home' }) => {
                 throw new Error(response.data.message || 'Unable to log out. Please try again.');
             }
 
+            resetCsrfToken();
             queryClient.setQueryData(['user'], null);
             setShow(false);
             navigate('/login', { replace: true });

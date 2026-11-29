@@ -3,7 +3,6 @@
 use App\Http\Controllers\AddFollow;
 use App\Http\Controllers\AdminAnalytics;
 use App\Http\Controllers\AdminUsersActions;
-use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\DeleteAccount;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\CommentController;
@@ -57,9 +56,7 @@ Route::get('/user', function (Request $request) {
     ]]);
 });
 
-Route::post('/login', [AuthenticatedSessionController::class, 'store']);
-
-Route::delete('/logout', [AuthenticatedSessionController::class, 'destroy']);
+// Login and logout are registered with proper middleware in routes/auth.php (required below).
 
 Route::get('/homepage', [Home::class, 'getAllPhotos'])->name('home');
 

@@ -14,14 +14,19 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'CheckUserStatus' => \App\Http\Middleware\CheckUserStatus::class,
-            'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class
+            'verified'        => \App\Http\Middleware\EnsureEmailIsVerified::class,
+        ]);
+
+        // Prepend Sanctum's stateful-SPA middleware to BOTH the web and api
+        // groups so that cookie-based session auth works for the auth routes
+        // in routes/web.php (login, register, logout) AND for any api/* routes.
+        $middleware->web(prepend: [
+            \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
         ]);
         $middleware->api(prepend: [
             \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
         ]);
         $middleware->statefulApi();
-
-        //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

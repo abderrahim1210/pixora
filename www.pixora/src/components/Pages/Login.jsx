@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from '../utils/api';
 import { Link, useNavigate } from "react-router-dom";
-import Cookies from 'js-cookie';
+import { useQueryClient } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
 import { showPixoraToast } from "../../assets/js/toast";
 import { GoogleLoginButton } from "./GoogleLoginButton";
@@ -14,29 +14,25 @@ export const Login = () => {
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { heroImage, loading: heroLoading, error: heroError } = useHeroImage();
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setError('');
     try {
-      const res = await api.post('/login', { email, password }, {
-        withCredentials: true, withXSRFToken: true, headers: {
-          'Accept': 'application/json',
-          'X-Requested-With': 'XMLHttpRequest',
-        },
-      });
+      const res = await api.post('/login', { email, password });
       if (res.data.success) {
-        localStorage.setItem('user', JSON.stringify());
+        // Invalidate the cached user so AuthProvider re-fetches the now-authenticated user.
+        await queryClient.invalidateQueries({ queryKey: ['user'] });
         setError('');
         navigate('/');
       } else {
-        console.log("User logged error");
         setError(res.data.message || 'Invalid credentials');
       }
     }
     catch (err) {
-      setError(err.response?.data?.message || 'Server error')
+      setError(err.response?.data?.message || 'Server error');
     } finally {
       setIsSubmitting(false);
     }

@@ -35,7 +35,7 @@ import {
   FaWebAwesome,
   FaX,
 } from "react-icons/fa6";
-import { api } from '../utils/api';
+import { api, resetCsrfToken } from '../utils/api';
 import { Modal } from "react-bootstrap";
 import { MdAnalytics, MdUpload } from "react-icons/md";
 import { FiEye, FiTrash, FiUpload } from "react-icons/fi";
@@ -221,6 +221,7 @@ export const MyProfile = () => {
     try {
       const res = await api.delete('/logout', { withCredentials: true, withXSRFToken: true });
       if (res.data.success) {
+        resetCsrfToken();
         navigate('/login');
       }
     } catch (err) {
