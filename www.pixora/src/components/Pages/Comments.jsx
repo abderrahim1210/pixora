@@ -186,7 +186,9 @@ const Comments = ({ photoId, data, commentRef }) => {
               />
             ))
           ) : (
-            <EmptyContent icon={<FaComments className="faIcon" />} text={"No comments yet — be the first to comment!"} />
+            <div className="comments-empty">
+              <EmptyContent icon={<FaComments className="faIcon" />} text={"No comments yet — be the first to comment!"} />
+            </div>
           )}
         </ul>
         {

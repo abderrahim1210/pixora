@@ -16,6 +16,23 @@
   }
 }
 
+.comments-empty {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 24px 12px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transform: none;
+}
+
+.comments-empty p,
+.comments-empty h5 {
+  max-width: 100%;
+  margin: 8px 0 0;
+}
+
 .comment-form {
   .form-control {
     background-color: #efefef;
