@@ -1,0 +1,17 @@
+// =============================================================================
+//  PIXORA — FONTS
+// =============================================================================
+
+@use '../abstracts/variables' as *;
+
+// Outfit
+@include font-face('Outfit', 'Outfit/Outfit-Regular.woff2', 'woff2');
+@include font-face('Outfit', 'Outfit/Outfit-Bold.woff2', 'woff2', bold);
+
+// Cairo
+@include font-face('Cairo', 'Cairo/static/Cairo-Regular.ttf', 'truetype');
+@include font-face('Cairo', 'Cairo/static/Cairo-Bold.ttf', 'truetype', bold);
+
+// Playfair
+@include font-face('Playfair', 'Playfair_9pt-Regular.ttf', 'truetype');
+@include font-face('Playfair', 'Playfair_144pt-Bold.ttf', 'truetype', bold);

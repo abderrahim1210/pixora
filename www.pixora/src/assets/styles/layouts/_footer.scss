@@ -1,81 +1,85 @@
-[data-bs-page="footer"] {
-  .footer{
+// =============================================================================
+//  PIXORA — FOOTERS (MAIN & DASHBOARD)
+// =============================================================================
+
+[data-bs-page='footer'] {
+  .footer {
     position: relative;
     overflow: hidden;
     background: #0f0f0f;
     color: #ccc;
     padding: 60px 20px 25px;
     margin-top: auto;
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: var(--special_color);
+      filter: blur(120px);
+      top: -100px;
+      left: -100px;
+      opacity: 0.2;
+    }
   }
 
-  .footer::before{
-    content: "";
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    background: var(--special_color);
-    filter: blur(120px);
-    top: -100px;
-    left: -100px;
-    opacity: 0.2;
-  }
-
-  .container{
+  .container {
     max-width: 1100px;
     margin: auto;
     position: relative;
     z-index: 2;
   }
 
-  .footer-grid{
+  .footer-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 35px;
   }
 
-  .footer-col{
-    background: rgba(255,255,255,0.03);
+  .footer-col {
+    background: rgba(255, 255, 255, 0.03);
     padding: 20px;
     border-radius: 16px;
     backdrop-filter: blur(10px);
     transition: 0.3s;
+
+    &:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    h4 {
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #aaa;
+    }
+
+    a {
+      display: block;
+      color: #aaa;
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: 0.3s;
+
+      &:hover {
+        color: var(--special_color);
+        transform: translateX(5px);
+      }
+    }
   }
 
-  .footer-col:hover{
-    transform: translateY(-5px);
-    background: rgba(255,255,255,0.05);
-  }
-
-  .footer-col h4{
-    color: #fff;
-    margin-bottom: 15px;
-  }
-
-  .logo{
+  .logo {
     color: var(--special_color);
     margin-bottom: 10px;
   }
 
-  .footer-col p{
-    font-size: 14px;
-    line-height: 1.6;
-    color: #aaa;
-  }
-
-  .footer-col a{
-    display: block;
-    color: #aaa;
-    text-decoration: none;
-    margin-bottom: 8px;
-    transition: 0.3s;
-  }
-
-  .footer-col a:hover{
-    color: var(--special_color);
-    transform: translateX(5px);
-  }
-
-  .socials a{
+  .socials a {
     display: inline-block;
     margin-right: 10px;
     padding: 6px 10px;
@@ -88,15 +92,15 @@
     transition: 0.3s;
     font-size: 14px;
     text-align: center;
+
+    &:hover {
+      background: var(--special_color);
+      color: #000;
+      transform: scale(1.1);
+    }
   }
 
-  .socials a:hover{
-    background: var(--special_color);
-    color: #000;
-    transform: scale(1.1);
-  }
-
-  .footer-bottom{
+  .footer-bottom {
     border-top: 1px solid #222;
     margin-top: 30px;
     padding-top: 15px;
@@ -106,58 +110,79 @@
   }
 }
 
-[data-bs-page='footer-dashboard']{
-  .footer{
+[data-bs-page='footer-dashboard'] {
+  .footer {
     background-color: #f9fafb;
     border-top: 1px solid #eaeaea;
     padding: 18px 0;
   }
 
-  .footer-container{
+  .footer-container {
     max-width: 900px;
     margin: auto;
     text-align: center;
   }
 
-  .footer-links a{
+  .footer-links a {
     text-decoration: none;
     color: #666;
     font-size: 14px;
     position: relative;
     transition: all 0.3s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -3px;
+      background: #111;
+      transition: 0.3s;
+    }
+
+    &:hover {
+      color: #111;
+
+      &::after {
+        width: 100%;
+      }
+    }
   }
 
-  .footer-links a::after{
-    content:"";
-    position: absolute;
-    width: 0%;
-    height: 2px;
-    left: 0;
-    bottom: -3px;
-    background: #111;
-    transition: 0.3s;
-  }
-
-  .footer-links a:hover{
-    color: #111;
-  }
-
-  .footer-links a:hover::after{
-    width: 100%;
-  }
-
-  .divider{
+  .divider {
     margin: 0 8px;
     color: #aaa;
   }
 
-  .footer-copy{
+  .footer-copy {
     font-size: 13px;
     color: #888;
+
+    span {
+      font-weight: 600;
+      color: #111;
+    }
   }
 
-  .footer-copy span{
-    font-weight: 600;
-    color: #111;
+  #copyrightText {
+    text-align: center;
+    color: #454545 !important;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: center;
+
+    .nav-link {
+      text-decoration: none;
+      color: #454545;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .ft {
+      margin-bottom: 80px;
+    }
   }
 }

@@ -1,11 +1,22 @@
+// =============================================================================
+//  PIXORA — MAIN STYLESHEET
+//  NB: @use khass ykono f lfou9, w l-tartib dyalhom kaydir l-cascade (ma tbdlhch).
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. IMPORTS
+// -----------------------------------------------------------------------------
 @use './base/reset';
 @use './base/global';
+
 @use './components/home';
 @use './components/dashboard';
 @use './components/auth_common';
+
 @use './layouts/navbar';
 @use './layouts/bottom_nav';
 @use './layouts/footer';
+
 @use './components/photo';
 @use './components/avatar';
 @use './components/upload';
@@ -13,19 +24,17 @@
 @use './components/comments';
 @use './components/gallery';
 @use './components/button_edit';
-@use './components/request_edit_form';
-@use './components/request_card';
-@use './components/editor_dashboard';
 @use './components/upload_zone';
 @use './components/photos_edited';
 @use './components/photographers';
 @use './components/spinner';
 @use './components/search_bar';
 @use './components/skeleton_myprofile';
-@use './components/latest_requests';
 @use './components/staff_user';
+
 @use './overlays/tooltip';
 @use './layouts/offcanvas';
+
 @use './components/get_greeting';
 @use './components/reports';
 @use './components/statistics';
@@ -38,102 +47,109 @@
 @use './components/reports_section';
 @use './components/report_details';
 @use './components/staff';
-@use './components/requests_for_admin';
 @use './components/banned_overlay';
 @use './components/notifications';
+
 @use './base/dark_theme';
+
 @use './components/follow_liste';
 @use './components/search_list';
 @use './layouts/toast';
 @use './components/google_login_button';
-@use './components/payments_accounts';
-@use './components/request_edit_modal';
-@use './components/payment_verify';
-@use './components/download_edited_image';
 
+// -----------------------------------------------------------------------------
+// 2. FONTS
+// -----------------------------------------------------------------------------
+$fonts-path: '../Fonts';
+
+@mixin font-face($family, $file, $format, $weight: normal) {
+    @font-face {
+        font-family: $family;
+        src: url('#{$fonts-path}/#{$file}') format($format);
+        font-style: normal;
+        font-weight: $weight;
+        font-display: swap;
+    }
+}
+
+// Outfit
+@include font-face('Outfit', 'Outfit/Outfit-Regular.woff2', 'woff2');
+@include font-face('Outfit', 'Outfit/Outfit-Bold.woff2', 'woff2', bold);
+
+// Cairo
+@include font-face('Cairo', 'Cairo/static/Cairo-Regular.ttf', 'truetype');
+@include font-face('Cairo', 'Cairo/static/Cairo-Bold.ttf', 'truetype', bold);
+
+// Playfair
+@include font-face('Playfair', 'Playfair_9pt-Regular.ttf', 'truetype');
+@include font-face('Playfair', 'Playfair_144pt-Bold.ttf', 'truetype', bold);
+
+// -----------------------------------------------------------------------------
+// 3. THEME TOKENS
+// -----------------------------------------------------------------------------
 :root {
+    // Brand
     --special_color: rgb(0, 120, 255);
+    --special_dark-color: #ffffff;
+    --accent: #0078ff;
     --like_button: red;
-    --special_color: rgb(0, 120, 255);
-    --special_dark-color: white;
     --box_shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+    // Surfaces & text
     --bg-primary: #ffffff;
+    --bg_dark: #0f172a; // kan-khdmo bih f dark_theme (kan ghayr mafhoum)
     --text-main: #1a1a1a;
     --card-bg: rgba(255, 255, 255, 0.8);
-    --accent: #0078ff;
-    --bg_dark: #0f172a;
+
+    // Nav 2
+    --nav2-bg: #f8fafc;
+    --nav2-border: #e2e8f0;
+    --nav2-text: #1e293b;
+    --nav2-hover-bg: #eef2f6;
 }
 
-@font-face {
-    font-family: "Outfit";
-    src: url("../Fonts/Outfit/Outfit-Regular.woff2") format("woff2");
-    font-style: normal;
-    font-weight: normal;
-    font-display: swap;
+.dark,
+[data-theme='dark'],
+[data-bs-theme='dark'] {
+    --bg-primary: #0f172a;
+    --text-main: #f1f5f9;
+    --card-bg: rgba(30, 41, 59, 0.85);
+
+    --nav2-bg: #162033;
+    --nav2-border: rgba(148, 163, 184, 0.15);
+    --nav2-text: #e2e8f0;
+    --nav2-hover-bg: #1e293b;
 }
 
-@font-face {
-    font-family: "Outfit";
-    src: url("../Fonts/Outfit/Outfit-Bold.woff2") format("woff2");
-    font-style: normal;
-    font-display: swap;
-    font-weight: bold;
-}
-
-@font-face {
-    font-family: "Cairo";
-    src: url("../Fonts/Cairo/static/Cairo-Regular.ttf") format("truetype");
-    font-style: normal;
-    font-weight: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Cairo";
-    src: url("../Fonts/Cairo/static/Cairo-Bold.ttf") format("truetype");
-    font-style: normal;
-    font-display: swap;
-    font-weight: bold;
-}
-
-@font-face {
-    font-family: "Playfair";
-    src: url("../Fonts/Playfair_9pt-Regular.ttf") format("truetype");
-    font-style: normal;
-    font-weight: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Playfair";
-    src: url("../Fonts/Playfair_144pt-Bold.ttf") format("truetype");
-    font-style: normal;
-    font-display: swap;
-    font-weight: bold;
-}
-
-.form-control:focus,
-.btn:focus,
-.btn-close:focus,
-.form-select:focus {
-    box-shadow: none;
-    outline: none;
-}
-
+// -----------------------------------------------------------------------------
+// 4. BASE
+// -----------------------------------------------------------------------------
 body {
     margin: 0;
-    font-family: "Outfit", "Cairo", "sans-serif";
+    font-family: 'Outfit', 'Cairo', sans-serif;
     font-size: 17px;
     background-color: var(--bg-primary) !important;
     color: var(--text-main);
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+// Bootstrap: bla outline/shadow f focus
+.form-control:focus,
+.form-select:focus,
+.btn:focus,
+.btn-close:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+// -----------------------------------------------------------------------------
+// 5. LIGHT-MODE DEFAULTS (kaytbdlo f dark_theme)
+// -----------------------------------------------------------------------------
 .bottom-sheet-modal .modal-content {
-    background-color: #ffffff;
     padding: 10px;
-    border-radius: 20px 20px 0 0;
+    background-color: #ffffff;
     border: 1px solid #dee2e6;
+    border-radius: 20px 20px 0 0;
 }
 
 .about-wave-path {

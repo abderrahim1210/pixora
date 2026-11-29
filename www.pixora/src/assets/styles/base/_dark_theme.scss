@@ -1,201 +1,124 @@
+// =============================================================================
+//  PIXORA — DARK THEME
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. VARIABLES
+// -----------------------------------------------------------------------------
+
+// Surfaces
+$surface-deep:   #0f172a;
+$surface-solid:  #1a1a1a;
+$surface-card:   #1e293b;
+$glass-bg:       rgba(30, 41, 59, 0.7);
+$glass-bg-strong: rgba(30, 41, 59, 0.85);
+$tint-blue:      rgba(59, 130, 246, 0.1);
+$input-bg:       rgba(255, 255, 255, 0.05);
+$input-bg-deep:  rgba(0, 0, 0, 0.2);
+
+// Borders
+$border-soft:    rgba(255, 255, 255, 0.1);
+$border-slate:   #334155;
+
+// Text
+$text-main:      #f8fafc;
+$text-soft:      #e2e8f0;
+$text-muted:     #94a3b8;
+$text-dim:       #64748b;
+
+// Accents
+$accent:         #3b82f6;
+$accent-sky:     #38bdf8;
+$accent-sky-hover: #7dd3fc;
+
+// Misc
+$radius-card:    16px;
+$radius-input:   10px;
+
+// -----------------------------------------------------------------------------
+// 2. MIXINS
+// -----------------------------------------------------------------------------
+
+@mixin glass($blur: 12px, $bg: $glass-bg) {
+    background: $bg !important;
+    backdrop-filter: blur($blur) !important;
+    border: 1px solid $border-soft;
+}
+
+@mixin dark-input($bg: $input-bg) {
+    background: $bg;
+    color: #fff;
+    border-color: $border-soft;
+}
+
+@mixin dark-card($bg: $surface-card) {
+    background: $bg;
+    border: 1px solid $border-slate;
+    border-radius: $radius-card;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+// -----------------------------------------------------------------------------
+// 3. DARK MODE
+// -----------------------------------------------------------------------------
+
 body.dark {
-
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus,
-    input:-webkit-autofill:active {
-        -webkit-box-shadow: 0 0 0 1000px #1a1a1a inset !important;
-
-        -webkit-text-fill-color: white !important;
-
-        transition: background-color 5000s ease-in-out 0s;
-    }
-
-    input:-webkit-autofill:focus {
-        border: 2px solid !important;
-    }
-
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus,
-    input:-webkit-autofill:active {
-        -webkit-box-shadow: 0 0 0 1000px #1a1a1a inset !important;
-
-        -webkit-text-fill-color: white !important;
-
-        transition: background-color 5000s ease-in-out 0s;
-    }
-
-    input:-webkit-autofill:focus {
-        border: 2px solid !important;
-    }
-
     background-color: var(--bg_dark) !important;
-    color: #f8fafc;
+    color: $text-main;
 
-    header{
-        background-color: var(--bg_dark);
-    }
+    // ---------------------------------------------------------------- Base ---
+    header { background-color: var(--bg_dark); }
 
-    .bottom-sheet-modal .modal-content {
-        background: rgba(30, 41, 59, 0.7) !important;
-        backdrop-filter: blur(15px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        color: #f8fafc;
-    }
+    .spinner-container { background-color: var(--bg_dark) !important; }
+    .spinner-text      { color: #fff !important; }
 
-    .photo-details-card,
-    .setting-card {
-        background: rgba(30, 41, 59, 0.7) !important;
-        backdrop-filter: blur(12px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-
-        .btn {
-            background: rgba(59, 130, 246, 0.1) !important;
-            color: white;
+    // ------------------------------------------------------------ Autofill ---
+    input:-webkit-autofill {
+        &,
+        &:hover,
+        &:focus,
+        &:active {
+            -webkit-box-shadow: 0 0 0 1000px $surface-solid inset !important;
+            -webkit-text-fill-color: #fff !important;
+            transition: background-color 5000s ease-in-out 0s;
         }
 
-        h6,
-        p,
-        span,
-        .text-secondary {
-            color: #f8fafc !important;
-        }
+        &:focus { border: 2px solid !important; }
     }
 
+    // --------------------------------------------------------------- Forms ---
+    .form-control,
+    .btn-light {
+        @include dark-input;
+    }
+
+    // -------------------------------------------------------- Navigation -----
     .navbar {
         .nav-link,
-        .navbar-brand {
-            color: #f8fafc;
-        }
+        .navbar-brand { color: $text-main; }
     }
 
-    .nav2 .nav-item .nav-link {
+    .nav2 .nav-link {
         color: #fff;
 
-        &.active {
-            color: #fff;
-
-            &:hover {
-                color: #fff;
-            }
-        }
-
-        &:hover {
-            color: white;
-        }
+        &:hover,
+        &.active,
+        &.active:hover { color: #fff !important; }
     }
+
+    .nav1 #upload_button { border: 1px solid #fff; }
+
+    #upload_button button:hover { color: $text-dim !important; }
 
     #ul2 .nav-item .nav-link:hover:not(#upload_button),
     #ul2-1 #loginButton:hover,
     .send-bell a:hover {
         color: var(--special_color);
-    }
-
-    .photographers a {
-        color: white !important;
-    }
-
-    .followButton.followed {
-        color: #e2e8f0 !important;
-    }
-
-    .btn-more-options {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-        color: white !important;
-        border: none !important;
-    }
-
-    .form-control,
-    .btn-light {
-        background: rgba(255, 255, 255, 0.05);
-        color: white;
-        border-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .list-group {
-        background: #0f172a !important;
-    }
-
-    .photo-info-card,
-    #edit_profile,
-    #edit_profile div .list-group-item {
-        background: #0f172a !important;
-        color: #fff;
-    }
-
-    .ftr-dash {
-        background: #0f172a !important;
-
-        .footer-links a {
-            color: #fff !important;
-        }
-    }
-
-    #copyrightText {
-        color: #fff !important;
-    }
-
-    .user-info>span {
-        color: white !important;
-    }
-
-    .comments,
-    .modal-content .modal-body {
-        background-color: rgba(30, 41, 59, 0.7);
-
-        .form-control {
-            background: rgba(255, 255, 255, 0.05);
-            color: white;
-
-        }
-
-        ::placeholder {
-            color: rgba(255, 255, 255, 0.705) !important;
-        }
-
-
-
-        .comment-body {
-            background: rgba(255, 255, 255, 0.05) !important;
-
-            p {
-                color: #e2e8f0;
-            }
-
-            small,
-            span {
-                color: #e2e8f0;
-            }
-        }
-
-        .drpToggle {
-            color: white;
-
-            &:hover {
-                color: var(--special_color);
-            }
-        }
-
-        .show-more {
-            background: rgba(255, 255, 255, 0.05) !important;
-            color: #3b82f6 !important;
-            border: 1px solid rgba(59, 130, 246, 0.3) !important;
-        }
-    }
-
-    .card,
-    .details-panel>.list-group {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-        color: #fff;
-    }
-
-    .socialActions {
-        background-color: rgba(30, 41, 59, 0.7);
-    }
-
-    .socialActions a {
-        color: #fff;
     }
 
     .dropdown .dropdown-menu {
@@ -204,435 +127,50 @@ body.dark {
         a {
             color: #fff !important;
 
-            &.disabled {
-                display: none;
-            }
+            &.disabled { display: none; }
         }
     }
 
-    .pixora-dropdown {
-        background-color: #1a1a1a !important;
-    }
+    .pixora-dropdown { background-color: $surface-solid !important; }
 
-    .nav1 #upload_button {
-        border: 1px solid #fff;
-    }
+    // ----------------------------------------------------------- Offcanvas ---
+    .custom-menu-icon { color: #fff; }
 
-    .gallery-card {
-        background-color: rgba(30, 41, 59, 0.7);
-    }
-
-    .mini-user-card {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-
-        h6 {
-            color: #fff !important;
-        }
-    }
-
-    .greeting-text {
-        color: #fff !important;
-    }
-
-    #edit_profile {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-    }
-
-    #edit_profile .list-group .list-group-item {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-    }
-
-    .login-box {
-        background-color: #0f172a;
-        color: white;
-
-        .form-label {
-            color: white;
-        }
-
-        .form-control,
-        .form-select {
-            background: rgba(0, 0, 0, 0.2) !important;
-            color: #f8fafc !important;
-
-        }
-
-        select {
-            background-color: #1a1a1a;
-            color: white;
-
-            option {
-                background-color: #1a1a1a;
-                color: white;
-
-                &:hover,
-                &:focus,
-                &:active {
-                    background-color: var(--special_color) !important;
-                }
-            }
-        }
-
-        input[type="date"] {
-            color-scheme: dark;
-        }
-
-        .form-control:focus,
-        .form-select:focus {
-            background-color: rgba(0, 0, 0, 0.2) !important;
-        }
-    }
-
-    .welcome-title {
-        color: white !important;
-    }
-
-    .pixora-primary-btn {
-        background-color: var(--special_color) !important;
-    }
-
-    #upload {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-        color: white !important;
-        border-color: 1px solid white !important;
-
-        i {
-            color: rgba(255, 255, 255, 0.856) !important;
-        }
-    }
-
-    .photoInformations td {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-        color: white;
-    }
-
-    .photo_details {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-
-        .form-control,
-        .form-select {
-            background: rgba(0, 0, 0, 0.2) !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
-            color: #f8fafc !important;
-        }
-
-        .form-select option {
-            background-color: #1a1a1a;
-        }
-
-        .form-control::placeholder {
-            color: #e2e8f0 !important;
-        }
-
-        .form-label {
-            color: white !important;
-        }
-    }
-
-    #step3 .text-muted {
-        color: white !important;
-    }
-
-    .publish-card {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-    }
-
-    .publish-list .list-group-item {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-
-        span {
-            color: #e2e8f0;
-        }
-
-        strong {
-            color: white !important;
-        }
-    }
-
-    .about-feature,
-    .owner-infos {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-    }
-
-    .owner-infos {
-
-        h3,
-        p {
-            color: white;
-        }
-    }
-
-    .about-wave-path {
-        fill: var(--bg_dark);
-    }
-
-    .search-box {
-        background: rgba(0, 0, 0, 0.2) !important;
-        border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        color: #f8fafc !important;
-
-        .search-input {
-            color: white;
-        }
-
-        .clear-btn {
-            background-color: transparent;
-        }
-    }
-
-    .btn-follow-sm.followed {
-        color: #e2e8f0 !important;
-    }
-
-    .stats-card {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-    }
-
-    .stats-card,
-    .stats-glass-card {
-
-        h6,
-        span,
-        strong {
-            color: white !important;
-        }
-    }
-
-    .spinner-container {
-        background-color: var(--bg_dark) !important;
-    }
-
-    .spinner-text {
-        color: white !important;
-    }
-
-    .pixora-text-area {
-        color: white;
-    }
-
-    .pixora-report-container .text-muted {
-        color: white !important;
-    }
-
-    .share-title {
-        color: white;
-    }
-
-    .share-btn {
-        background-color: rgba(30, 41, 59, 0.7);
-        color: white;
-    }
-
-    .legal-container {
-        --legal-bg: #0a0f18;
-        --legal-card-bg: rgba(255, 255, 255, 0.03);
-        --legal-border: rgba(255, 255, 255, 0.05);
-        --legal-title: #ffffff;
-        --legal-text: #cbd5e1;
-        --legal-muted: #64748b;
-        --legal-sidebar-text: #94a3b8;
-        --primary-blue: rgb(0, 120, 255);
-        --sidebar-hover: rgba(59, 130, 246, 0.1);
-    }
-
-    .custom-menu-icon {
-        color: white;
-    }
-
-    .custom-offcanvas {
-        background-color: var(--bg_dark) !important;
-    }
-
-    .user-info h6,
-    .user-info small {
-        color: white !important;
-    }
-
-    .offcanvas-links .nav-link-custom>span.text,
-    .offcanvas-links .nav-link-custom>span.icon,
-    .explore-dropdown-wrapper span.text,
-    .offcanvas-links .explore-chevron-down,
-    .sub-menu .sub-link,
-    .explore-dropdown-wrapper span.icon {
-        color: white !important;
-    }
-
+    .custom-offcanvas,
     .offcanvas-footer {
         background-color: var(--bg_dark) !important;
     }
 
-    .offcanvas-header .btn-close {
-        background-color: white !important;
-    }
+    .offcanvas-header .btn-close { background-color: #fff !important; }
 
-    .offcanvas-links .nav-link-custom:hover {
-        background-color: var(--special_color);
-    }
+    .offcanvas-links {
+        .nav-link-custom {
+            > span.text,
+            > span.icon { color: #fff !important; }
 
-    .social_media svg {
-        fill: white !important;
-    }
-
-    .staff-member-card,
-    .stat-card {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-        border: none !important;
-    }
-
-    .staff-member-card .name,
-    .stat-card h3,
-    .stat-card p {
-        color: white !important;
-    }
-
-    .dashboard-links {
-        background-color: #0f172a !important;
-
-        .nav {
-            background-color: rgba(59, 130, 246, 0.1);
-        }
-    }
-
-    .pixora-pro-card {
-        background-color: rgba(30, 41, 59, 0.7) !important;
-
-        h4 {
-            color: white !important;
+            &:hover { background-color: var(--special_color); }
         }
 
-        span {
-            color: whitesmoke !important;
-        }
-
-        .description {
-            background-color: #1a1a1a;
-            color: white;
-        }
-
-        .main-action-btn {
-            color: white;
-        }
-
+        .explore-chevron-down { color: #fff !important; }
     }
 
-    .preview-item {
-        background-color: rgba(30, 41, 59, 0.7) !important;
+    .explore-dropdown-wrapper {
+        span.text,
+        span.icon { color: #fff !important; }
     }
 
-    .report-option {
-        span {
-            color: white !important;
-        }
+    .sub-menu .sub-link { color: #fff !important; }
 
-        background-color: rgba(59, 130, 246, 0.1) !important;
-    }
+    .social_media svg { fill: #fff !important; }
 
-    .profile_actions {
-        a {
-            background-color: rgba(59, 130, 246, 0.1) !important;
-        }
-    }
+    // ------------------------------------------------------ Search & hints ---
+    .search-box {
+        background: $input-bg-deep !important;
+        border: 1px solid $border-soft !important;
+        color: $text-main !important;
 
-    #editInfos {
-        background-color: rgba(59, 130, 246, 0.1) !important;
-    }
-
-    .comment-author {
-        color: whitesmoke !important;
-    }
-
-    .reports-manager-page {
-        .title-section {
-            .icon-box {
-                background-color: rgba(59, 130, 246, 0.1) !important;
-            }
-        }
-
-        h1 {
-            color: white !important;
-        }
-
-        .stat {
-            background-color: rgba(59, 130, 246, 0.1) !important;
-            border: none !important;
-
-            span.label {
-                color: whitesmoke !important;
-            }
-        }
-    }
-
-    .staff-container {
-        background-color: var(--bg_dark);
-
-        h1 {
-            color: white;
-        }
-    }
-
-    .notification-center__trigger {
-        color: #a0aec0;
-        transition: color 0.3s ease;
-        background: none;
-    }
-
-    .notification-center__trigger:hover {
-        color: var(--special_color);
-    }
-
-    .location_link {
-        color: #ffffff !important;
-    }
-
-    .nav2 .nav-link {
-        &:hover {
-            color: white !important;
-        }
-
-        &.active:hover {
-            color: white !important;
-        }
-    }
-
-    #upload_button button:hover {
-        color: #64748b !important;
-    }
-
-    .gallery-container .gallery-header-glass {
-        background-color: rgba(59, 130, 246, 0.1) !important;
-
-        .badge-category {
-            color: #0f172a !important;
-        }
-
-        .gallery-title-large {
-            color: #ffffff !important;
-        }
-
-        span,
-        .gallery-description-text {
-            color: #94a3b8 !important;
-        }
-    }
-
-    .galleries-photographer {
-        border-color: #3b82f6;
-    }
-
-    .follow-list-links {
-        color: white !important;
-    }
-
-    .follows-username {
-        color: white !important;
-    }
-
-    .step-title {
-        color: white !important;
-    }
-
-    .step-wrapper label {
-        color: white;
+        .search-input { color: #fff; }
+        .clear-btn    { background-color: transparent; }
     }
 
     .suggestionsList {
@@ -640,153 +178,449 @@ body.dark {
         top: calc(100% + 10px);
         left: 0;
         width: 100%;
-
-        background: rgba(30, 30, 35, 0.9);
-        backdrop-filter: blur(15px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 16px;
-
-        list-style: none;
-        padding: 8px 0;
-        margin: 0;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
         z-index: 1000;
+        margin: 0;
+        padding: 8px 0;
+        list-style: none;
         overflow: hidden;
         color: #e0e0e0;
+        background: rgba(30, 30, 35, 0.9);
+        backdrop-filter: blur(15px);
+        border: 1px solid $border-soft;
+        border-radius: $radius-card;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
         animation: slideDown 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 
         .suggestionItem {
-            padding: 12px 20px;
-            cursor: pointer;
-            transition: all 0.25s ease;
             display: flex;
             align-items: center;
+            padding: 12px 20px;
             font-weight: 400;
+            cursor: pointer;
+            transition: all 0.25s ease;
 
             &::before {
                 content: "🔍";
-                font-size: 0.8rem;
                 margin-right: 12px;
+                font-size: 0.8rem;
                 opacity: 0.5;
             }
 
             &:hover {
-                background-color: rgba(255, 255, 255, 0.08);
-                color: #ffffff;
                 padding-left: 28px;
+                background-color: rgba(255, 255, 255, 0.08);
+                color: #fff;
             }
         }
     }
 
-    @keyframes slideDown {
-        from {
-            opacity: 0;
-            transform: translateY(-15px);
+    // --------------------------------------------------------- Generic cards -
+    .card,
+    .details-panel > .list-group {
+        background-color: $glass-bg !important;
+        color: #fff;
+    }
+
+    .gallery-card,
+    .socialActions {
+        background-color: $glass-bg;
+    }
+
+    .socialActions a { color: #fff; }
+
+    .list-group { background: $surface-deep !important; }
+
+    .photo-info-card { background: $surface-deep !important; color: #fff; }
+
+    .mini-user-card {
+        background-color: $glass-bg !important;
+
+        h6 { color: #fff !important; }
+    }
+
+    .preview-item,
+    .publish-card,
+    .about-feature,
+    .owner-infos,
+    .stats-card,
+    .staff-member-card,
+    .stat-card {
+        background-color: $glass-bg !important;
+    }
+
+    .staff-member-card,
+    .stat-card { border: none !important; }
+
+    // --------------------------------------------------- Modals & bottom sheet
+    .bottom-sheet-modal .modal-content {
+        @include glass(15px);
+        color: $text-main;
+    }
+
+    .photo-details-card,
+    .setting-card {
+        @include glass;
+
+        .btn {
+            background: $tint-blue !important;
+            color: #fff;
         }
 
-        to {
-            opacity: 1;
-            transform: translateY(0);
+        h6,
+        p,
+        span,
+        .text-secondary { color: $text-main !important; }
+    }
+
+    .btn-more-options {
+        background-color: $glass-bg !important;
+        color: #fff !important;
+        border: none !important;
+    }
+
+    // ------------------------------------------------------------- Comments --
+    .comments,
+    .modal-content .modal-body {
+        background-color: $glass-bg;
+
+        .form-control { @include dark-input; }
+
+        ::placeholder { color: rgba(255, 255, 255, 0.705) !important; }
+
+        .comment-body {
+            background: $input-bg !important;
+
+            p,
+            small,
+            span { color: $text-soft; }
         }
+
+        .drpToggle {
+            color: #fff;
+
+            &:hover { color: var(--special_color); }
+        }
+
+        .show-more {
+            background: $input-bg !important;
+            color: $accent !important;
+            border: 1px solid rgba(59, 130, 246, 0.3) !important;
+        }
+    }
+
+    .comment-author { color: whitesmoke !important; }
+
+    // --------------------------------------------------------- Profile ------
+    #edit_profile {
+        background-color: $glass-bg !important;
+        color: #fff;
+
+        .list-group .list-group-item {
+            background-color: $glass-bg !important;
+        }
+    }
+
+    .profile_actions a,
+    #editInfos {
+        background-color: $tint-blue !important;
+    }
+
+    .photographers a { color: #fff !important; }
+
+    .followButton.followed,
+    .btn-follow-sm.followed { color: $text-soft !important; }
+
+    .follow-list-links,
+    .follows-username { color: #fff !important; }
+
+    .user-info {
+        > span,
+        h6,
+        small { color: #fff !important; }
+    }
+
+    .greeting-text,
+    .welcome-title { color: #fff !important; }
+
+    // ----------------------------------------------------------- Gallery ----
+    .galleries-photographer { border-color: $accent; }
+
+    .gallery-container .gallery-header-glass {
+        background-color: $tint-blue !important;
+
+        .badge-category        { color: $surface-deep !important; }
+        .gallery-title-large   { color: #fff !important; }
+        span,
+        .gallery-description-text { color: $text-muted !important; }
+    }
+
+    .location_link { color: #fff !important; }
+
+    // ----------------------------------------------------------- Login ------
+    .login-box {
+        background-color: $surface-deep;
+        color: #fff;
+
+        .form-label { color: #fff; }
+
+        .form-control,
+        .form-select {
+            background: $input-bg-deep !important;
+            color: $text-main !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus { background-color: $input-bg-deep !important; }
+
+        select {
+            background-color: $surface-solid;
+            color: #fff;
+
+            option {
+                background-color: $surface-solid;
+                color: #fff;
+
+                &:hover,
+                &:focus,
+                &:active { background-color: var(--special_color) !important; }
+            }
+        }
+
+        input[type="date"] { color-scheme: dark; }
+    }
+
+    .pixora-primary-btn { background-color: var(--special_color) !important; }
+
+    // --------------------------------------------------- Upload / publish ---
+    #upload {
+        background-color: $glass-bg !important;
+        color: #fff !important;
+        border: 1px solid #fff !important;
+
+        i { color: rgba(255, 255, 255, 0.856) !important; }
+    }
+
+    .photoInformations td {
+        background-color: $glass-bg !important;
+        color: #fff;
+    }
+
+    .photo_details {
+        background-color: $glass-bg !important;
+
+        .form-control,
+        .form-select {
+            background: $input-bg-deep !important;
+            border: 1px solid $border-soft !important;
+            color: $text-main !important;
+        }
+
+        .form-select option          { background-color: $surface-solid; }
+        .form-control::placeholder   { color: $text-soft !important; }
+        .form-label                  { color: #fff !important; }
+    }
+
+    .step-title,
+    #step3 .text-muted { color: #fff !important; }
+
+    .step-wrapper label { color: #fff; }
+
+    .publish-list .list-group-item {
+        background-color: $glass-bg !important;
+
+        span   { color: $text-soft; }
+        strong { color: #fff !important; }
+    }
+
+    // ------------------------------------------------------------- About ----
+    .owner-infos {
+        h3,
+        p { color: #fff; }
+    }
+
+    .about-wave-path { fill: var(--bg_dark); }
+
+    // ---------------------------------------------------- Stats / dashboard --
+    .stats-card,
+    .stats-glass-card {
+        h6,
+        span,
+        strong { color: #fff !important; }
+    }
+
+    .staff-member-card .name,
+    .stat-card h3,
+    .stat-card p { color: #fff !important; }
+
+    .staff-container {
+        background-color: var(--bg_dark);
+
+        h1 { color: #fff; }
+    }
+
+    .dashboard-links {
+        background-color: $surface-deep !important;
+
+        .nav { background-color: $tint-blue; }
+    }
+
+    .reports-manager-page {
+        h1 { color: #fff !important; }
+
+        .title-section .icon-box { background-color: $tint-blue !important; }
+
+        .stat {
+            background-color: $tint-blue !important;
+            border: none !important;
+
+            span.label { color: whitesmoke !important; }
+        }
+    }
+
+    .pixora-report-container .text-muted { color: #fff !important; }
+
+    .report-option {
+        background-color: $tint-blue !important;
+
+        span { color: #fff !important; }
+    }
+
+    .pixora-pro-card {
+        background-color: $glass-bg !important;
+
+        h4    { color: #fff !important; }
+        span  { color: whitesmoke !important; }
+
+        .description {
+            background-color: $surface-solid;
+            color: #fff;
+        }
+
+        .main-action-btn { color: #fff; }
+    }
+
+    .pixora-text-area { color: #fff; }
+
+    .share-title { color: #fff; }
+
+    .share-btn {
+        background-color: $glass-bg;
+        color: #fff;
+    }
+
+    // ------------------------------------------------------------ Footer ----
+    .ftr-dash {
+        background: $surface-deep !important;
+
+        .footer-links a { color: #fff !important; }
+    }
+
+    #copyrightText { color: #fff !important; }
+
+    // -------------------------------------------------------------- Legal ---
+    .legal-container {
+        --legal-bg:           #0a0f18;
+        --legal-card-bg:      rgba(255, 255, 255, 0.03);
+        --legal-border:       rgba(255, 255, 255, 0.05);
+        --legal-title:        #ffffff;
+        --legal-text:         #cbd5e1;
+        --legal-muted:        #{$text-dim};
+        --legal-sidebar-text: #{$text-muted};
+        --primary-blue:       rgb(0, 120, 255);
+        --sidebar-hover:      rgba(59, 130, 246, 0.1);
+    }
+
+    // ------------------------------------------------------ Notifications ---
+    .notification-center__trigger {
+        background: none;
+        color: #a0aec0;
+        transition: color 0.3s ease;
+
+        &:hover { color: var(--special_color); }
     }
 
     .notification-dropdown {
         background-color: #1a202c;
         border: 1px solid #2d3748;
-        color: #e2e8f0;
+        color: $text-soft;
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
     }
 
     .notification-dropdown__header {
         border-bottom: 1px solid #2d3748;
 
-        h3 {
-            color: white;
-        }
-    }
-
-    .notification-item {
-        border-bottom: 1px solid #2d3748;
-    }
-
-    .notification-item--unread {
-        background-color: #2d3748;
-    }
-
-    .notification-item__text {
-        color: #cbd5e0;
-    }
-
-    .notification-item__date {
-        color: #718096;
+        h3 { color: #fff; }
     }
 
     .notification-dropdown__footer {
         border-top: 1px solid #2d3748;
+
+        button { color: #63b3ed; }
     }
 
-    .notification-dropdown__footer button {
-        color: #63b3ed;
+    .notification-item {
+        border-bottom: 1px solid #2d3748;
+
+        &--unread { background-color: #2d3748; }
+        &__text   { color: #cbd5e0; }
+        &__date   { color: #718096; }
     }
 
-
+    // ------------------------------------------------------------ Payment ---
     .pixora-payment-container {
         display: flex;
         flex-direction: column;
-        min-height: 80vh;
         justify-content: center;
         align-items: center;
-        background-color: #0f172a;
+        min-height: 80vh;
         padding: 2rem;
+        background-color: $surface-deep;
 
         .payment-card {
-            background: #1e293b;
-            padding: 2.5rem;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            @include dark-card;
             width: 100%;
             max-width: 480px;
+            padding: 2.5rem;
             text-align: center;
-            border: 1px solid #334155;
 
             h2 {
+                margin-bottom: 0.5rem;
                 font-size: 1.5rem;
                 font-weight: 700;
-                color: #f8fafc;
-                margin-bottom: 0.5rem;
+                color: $text-main;
             }
 
             p.subtitle {
-                color: #94a3b8;
-                font-size: 0.95rem;
                 margin-bottom: 1.5rem;
+                font-size: 0.95rem;
+                color: $text-muted;
             }
 
             .amount-box {
-                background: #0f172a;
-                padding: 1rem;
-                border-radius: 10px;
-                margin-bottom: 1.5rem;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                border: 1px solid #334155;
+                margin-bottom: 1.5rem;
+                padding: 1rem;
+                background: $surface-deep;
+                border: 1px solid $border-slate;
+                border-radius: $radius-input;
 
                 span {
-                    color: #94a3b8;
                     font-weight: 500;
+                    color: $text-muted;
                 }
 
                 .price {
                     font-size: 1.25rem;
                     font-weight: 700;
-                    color: #38bdf8;
+                    color: $accent-sky;
                 }
             }
 
             .paypal-buttons-wrapper {
-                margin-top: 1rem;
                 width: 100%;
+                margin-top: 1rem;
             }
 
             .secure-note {
@@ -796,150 +630,127 @@ body.dark {
                 gap: 0.5rem;
                 margin-top: 1.5rem;
                 font-size: 0.85rem;
-                color: #64748b;
+                color: $text-dim;
             }
         }
     }
 
+    // ----------------------------------------------------------- Download ---
     .pixora-download-container {
         display: flex;
         flex-direction: column;
-        min-height: 80vh;
         justify-content: center;
         align-items: center;
-        background-color: #0f172a;
+        min-height: 80vh;
         padding: 2rem;
+        background-color: $surface-deep;
 
         .download-card {
-            background: #1e293b;
-            padding: 2.5rem;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            @include dark-card;
             width: 100%;
             max-width: 500px;
+            padding: 2.5rem;
             text-align: center;
-            border: 1px solid #334155;
 
             .success-icon {
-                font-size: 3rem;
                 margin-bottom: 1rem;
+                font-size: 3rem;
             }
 
             h1 {
+                margin-bottom: 0.5rem;
                 font-size: 1.75rem;
                 font-weight: 700;
-                color: #f8fafc;
-                margin-bottom: 0.5rem;
+                color: $text-main;
             }
 
             p.subtitle {
-                color: #94a3b8;
-                font-size: 0.95rem;
                 margin-bottom: 1.5rem;
+                font-size: 0.95rem;
+                color: $text-muted;
             }
 
             .image-preview {
                 width: 100%;
                 max-height: 300px;
-                object-fit: cover;
-                border-radius: 10px;
                 margin-bottom: 1.5rem;
-                border: 1px solid #334155;
+                object-fit: cover;
+                border: 1px solid $border-slate;
+                border-radius: $radius-input;
             }
 
             .btn-download {
                 display: inline-block;
                 width: 100%;
-                background-color: #38bdf8;
-                color: #0f172a;
                 padding: 0.75rem 1.5rem;
-                border-radius: 10px;
                 font-weight: 600;
                 text-decoration: none;
-                transition: background 0.2s;
+                background-color: $accent-sky;
+                color: $surface-deep;
+                border-radius: $radius-input;
                 box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+                transition: background 0.2s;
 
-                &:hover {
-                    background-color: #7dd3fc;
-                }
+                &:hover { background-color: $accent-sky-hover; }
             }
         }
     }
 
+    // ------------------------------------------------------- Request edit ---
     .request-edit-modal {
-        background-color: #1e293b;
-        color: #f8fafc;
+        @include dark-card;
         padding: 1.5rem;
-        border-radius: 16px;
-        border: 1px solid #334155;
+        color: $text-main;
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 
         .step-content {
-            background-color: #1e293b !important;
+            background-color: $surface-card !important;
 
-            // Ila kan chi container dayer b-hal da'ira
-            div {
-                background-color: transparent !important;
+            // Containers dyal dakhel khass ykono transparent
+            div { background-color: transparent !important; }
+        }
+
+        strong       { color: #fff; }
+        .form-label  { color: $text-soft; }
+        .text-muted  { color: $text-muted !important; }
+
+        .border-bottom { border-color: $border-slate !important; }
+
+        .badge {
+            &.bg-secondary {
+                background-color: $border-slate !important;
+                color: #cbd5e1;
+            }
+
+            &.bg-success {
+                background-color: #065f46 !important;
+                color: #34d399;
             }
         }
 
-        strong {
-            color: white;
-        }
-
-        .border-bottom {
-            border-color: #334155 !important;
-        }
-
-        .text-muted {
-            color: #94a3b8 !important;
-        }
-
-        .badge.bg-secondary {
-            background-color: #334155 !important;
-            color: #cbd5e1;
-        }
-
-        .badge.bg-success {
-            background-color: #065f46 !important;
-            color: #34d399;
-        }
-
-        .form-label {
-            color: #e2e8f0;
-        }
-
-        // Textarea styling
         .pixora-text-area {
-            background-color: #0f172a !important;
-            border: 1px solid #334155 !important;
-            color: #f8fafc !important;
-            border-radius: 10px;
+            background-color: $surface-deep !important;
+            border: 1px solid $border-slate !important;
+            border-radius: $radius-input;
+            color: $text-main !important;
+
+            &::placeholder { color: $text-dim; }
 
             &:focus {
-                border-color: #38bdf8 !important;
+                border-color: $accent-sky !important;
                 box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
-            }
-
-            &::placeholder {
-                color: #64748b;
             }
         }
 
         .payment-verification-box,
         .price-details-box {
-            background-color: #0f172a !important;
-            border: 1px solid #334155 !important;
-            border-radius: 10px;
+            background-color: $surface-deep !important;
+            border: 1px solid $border-slate !important;
+            border-radius: $radius-input;
             color: #cbd5e1;
 
-            hr {
-                border-color: #334155 !important;
-            }
-
-            .text-dark {
-                color: #f8fafc !important;
-            }
+            hr        { border-color: $border-slate !important; }
+            .text-dark { color: $text-main !important; }
         }
 
         .alert-warning {
@@ -947,71 +758,63 @@ body.dark {
             border: 1px solid rgba(217, 119, 6, 0.3);
             color: #fbbf24 !important;
 
-            .alert-link {
-                color: #fcd34d !important;
-            }
+            .alert-link { color: #fcd34d !important; }
         }
 
         .btn-outline-secondary {
             background-color: transparent;
             border-color: #475569;
+            border-radius: $radius-input;
             color: #cbd5e1;
-            border-radius: 10px;
 
             &:hover {
-                background-color: #334155;
-                color: #ffffff;
-                border-color: #64748b;
+                background-color: $border-slate;
+                border-color: $text-dim;
+                color: #fff;
             }
         }
 
         .btn-send-request {
-            background-color: #38bdf8;
-            color: #0f172a;
+            background-color: $accent-sky;
             border: none;
-            border-radius: 10px;
+            border-radius: $radius-input;
+            color: $surface-deep;
             font-weight: 600;
             transition: background 0.2s;
 
-            &:hover {
-                background-color: #7dd3fc;
-            }
-
-            &:disabled {
-                opacity: 0.5;
-                cursor: not-allowed;
-            }
+            &:hover    { background-color: $accent-sky-hover; }
+            &:disabled { opacity: 0.5; cursor: not-allowed; }
         }
 
         a {
-            color: #38bdf8;
+            color: $accent-sky;
 
-            &:hover {
-                color: #7dd3fc;
-            }
+            &:hover { color: $accent-sky-hover; }
         }
     }
 
+    // -------------------------------------------------------------- Error ---
     .pixora-error-card {
-        background: #1e293b;
-        border: 1px solid #334155;
-        border-radius: 16px;
-        padding: 40px;
-        max-width: 450px;
         width: 100%;
+        max-width: 450px;
+        padding: 40px;
         text-align: center;
-        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        background: $surface-card;
+        border: 1px solid $border-slate;
+        border-radius: $radius-card;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3),
+                    0 8px 10px -6px rgba(0, 0, 0, 0.3);
 
         .error-icon-wrapper {
-            width: 60px;
-            height: 60px;
-            background-color: rgba(239, 68, 68, 0.15);
-            color: #f87171;
-            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px auto;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border-radius: 50%;
 
             svg {
                 width: 30px;
@@ -1020,33 +823,31 @@ body.dark {
         }
 
         h3 {
+            margin-bottom: 10px;
             font-size: 1.25rem;
             font-weight: 700;
-            color: #f8fafc;
-            margin-bottom: 10px;
+            color: $text-main;
         }
 
         p {
-            color: #94a3b8;
+            margin-bottom: 25px;
             font-size: 0.95rem;
             line-height: 1.5;
-            margin-bottom: 25px;
+            color: $text-muted;
         }
 
         .pixora-btn-primary {
-            background-color: #f8fafc;
-            color: #0f172a;
-            border: none;
             padding: 12px 24px;
-            font-weight: 600;
             font-size: 0.9rem;
+            font-weight: 600;
+            background-color: $text-main;
+            color: $surface-deep;
+            border: none;
             border-radius: 8px;
             cursor: pointer;
             transition: background-color 0.2s ease;
 
-            &:hover {
-                background-color: #e2e8f0;
-            }
+            &:hover { background-color: $text-soft; }
         }
     }
 }

@@ -1,25 +1,27 @@
-$glass-bg: rgba(255, 255, 255, 0.75);
-$glass-border: rgba(255, 255, 255, 0.3);
-$primary-gradient: linear-gradient(135deg, #007bff 0%, #00d4ff 100%);
-$shadow-soft: 0 -10px 30px rgba(0, 0, 0, 0.05);
+// =============================================================================
+//  PIXORA — MOBILE BOTTOM NAVIGATION
+// =============================================================================
+
+$bottom-nav-glass: rgba(255, 255, 255, 0.75);
+$bottom-nav-gradient: linear-gradient(135deg, #007bff 0%, #00d4ff 100%);
+$bottom-nav-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
 
 .nav3 {
   width: 90%;
   max-width: 300px !important;
+  position: fixed !important;
   bottom: 20px !important;
   left: 50% !important;
   transform: translateX(-50%);
-  position: fixed !important;
-  bottom: 20px !important;
   z-index: 1050;
-  
-  background: $glass-bg !important;
+
+  background: $bottom-nav-glass !important;
   backdrop-filter: blur(12px) saturate(180%);
   -webkit-backdrop-filter: blur(12px) saturate(180%);
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 25px;
-  box-shadow: $shadow-soft;
-  
+  box-shadow: $bottom-nav-shadow;
+
   padding: 10px 15px;
   transition: all 0.3s ease-in-out;
 
@@ -31,36 +33,34 @@ $shadow-soft: 0 -10px 30px rgba(0, 0, 0, 0.05);
     margin: 0;
     padding: 0;
 
-    .nav-item {
-      .nav-link {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 8px;
-        border-radius: 12px;
-        transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    .nav-item .nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px;
+      border-radius: 12px;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
-        &:hover {
-          transform: translateY(-5px);
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      &.active {
+        position: relative;
+
+        svg {
+          color: #007bff !important;
+          filter: drop-shadow(0 2px 5px rgba(0, 123, 255, 0.4));
         }
 
-        &.active {
-          position: relative;
-          
-          svg {
-            color: #007bff !important;
-            filter: drop-shadow(0 2px 5px rgba(0, 123, 255, 0.4));
-          }
-
-          &::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            width: 4px;
-            height: 4px;
-            background: $primary-gradient;
-            border-radius: 50%;
-          }
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -5px;
+          width: 4px;
+          height: 4px;
+          background: $bottom-nav-gradient;
+          border-radius: 50%;
         }
       }
     }
@@ -72,7 +72,6 @@ $shadow-soft: 0 -10px 30px rgba(0, 0, 0, 0.05);
     display: none !important;
   }
 }
-
 
 .transition-nav {
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
@@ -89,11 +88,7 @@ $shadow-soft: 0 -10px 30px rgba(0, 0, 0, 0.05);
 }
 
 .hide-nav {
-  transform: translateY(120%); 
+  transform: translateY(120%);
   opacity: 0;
   pointer-events: none;
-}
-
-.nav3 {
-  bottom: 20px !important; 
 }

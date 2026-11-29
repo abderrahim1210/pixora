@@ -1,14 +1,29 @@
+// =============================================================================
+//  PIXORA — SEARCH SUGGESTIONS DROPDOWN
+// =============================================================================
+
+@keyframes suggestions-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .suggestionsList {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
   width: 100%;
-  
-  background: rgba(255, 255, 255, 0.95); 
+
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 16px;
-  
+
   list-style: none;
   padding: 8px 0;
   margin: 0;
@@ -16,7 +31,7 @@
   z-index: 1000;
   overflow: hidden;
   color: #333;
-  animation: fadeIn 0.3s ease-out;
+  animation: suggestions-fade-in 0.3s ease-out;
 
   .suggestionItem {
     padding: 12px 20px;
@@ -25,9 +40,9 @@
     display: flex;
     align-items: center;
     font-weight: 500;
-    
+
     &::before {
-      content: "↗"; 
+      content: '↗';
       margin-right: 10px;
       color: #aaa;
     }
@@ -38,9 +53,4 @@
       padding-left: 25px;
     }
   }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
 }

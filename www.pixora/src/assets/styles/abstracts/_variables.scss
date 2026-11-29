@@ -1,0 +1,68 @@
+// =============================================================================
+//  PIXORA — ABSTRACTS: VARIABLES & MIXINS
+//  Zero CSS output. Import in partials via `@use '../abstracts/variables' as *;`.
+// =============================================================================
+
+// Paths
+$fonts-path: '../Fonts';
+
+// Dark theme surfaces & borders
+$surface-deep:    #0f172a;
+$surface-solid:   #1a1a1a;
+$surface-card:    #1e293b;
+$glass-bg:        rgba(30, 41, 59, 0.7);
+$glass-bg-strong: rgba(30, 41, 59, 0.85);
+$tint-blue:       rgba(59, 130, 246, 0.1);
+$input-bg:        rgba(255, 255, 255, 0.05);
+$input-bg-deep:   rgba(0, 0, 0, 0.2);
+
+$border-soft:     rgba(255, 255, 255, 0.1);
+$border-slate:    #334155;
+
+// Dark theme text
+$text-main:       #f8fafc;
+$text-soft:       #e2e8f0;
+$text-muted:      #94a3b8;
+$text-dim:        #64748b;
+
+// Dark theme accents
+$accent:          #3b82f6;
+$accent-sky:      #38bdf8;
+$accent-sky-hover:#7dd3fc;
+
+// Radii
+$radius-card:     16px;
+$radius-input:    10px;
+
+// -----------------------------------------------------------------------------
+// Mixins
+// -----------------------------------------------------------------------------
+
+@mixin font-face($family, $file, $format, $weight: normal) {
+  @font-face {
+    font-family: $family;
+    src: url('#{$fonts-path}/#{$file}') format($format);
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+  }
+}
+
+@mixin glass($blur: 12px, $bg: $glass-bg) {
+  background: $bg !important;
+  backdrop-filter: blur($blur) !important;
+  border: 1px solid $border-soft;
+}
+
+@mixin dark-input($bg: $input-bg) {
+  background: $bg;
+  color: #fff;
+  border-color: $border-soft;
+}
+
+@mixin dark-card($bg: $surface-card) {
+  background: $bg;
+  border: 1px solid $border-slate;
+  border-radius: $radius-card;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}

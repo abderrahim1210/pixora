@@ -1,24 +1,32 @@
+// =============================================================================
+//  PIXORA — BASE & RESETS
+// =============================================================================
+
+body {
+  margin: 0;
+  font-family: 'Outfit', 'Cairo', sans-serif;
+  font-size: 17px;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Bootstrap focus reset
 .form-control:focus,
+.form-select:focus,
 .btn:focus,
-.form-select:focus {
+.btn-close:focus {
   box-shadow: none;
   outline: none;
 }
 
-body {
-  margin: 0;
-  font-family: "Outfit", "sans-serif";
-  font-size: 17px;
-  background-color: white;
-}
-
-figcaption{
+figcaption {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   padding: 10px;
-  color:rgba(255, 255, 255, 0.687);
+  color: rgba(255, 255, 255, 0.687);
   opacity: 0.8;
   font-size: 13px;
   font-style: italic;

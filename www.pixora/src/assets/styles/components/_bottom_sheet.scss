@@ -1,0 +1,104 @@
+// =============================================================================
+//  PIXORA — BOTTOM SHEET MODAL & PROFILE SETTINGS MENU
+// =============================================================================
+
+.profile_settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 18px;
+
+  .list-group-item {
+    border: none;
+    border-radius: 0;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #454545;
+      font-weight: 600;
+      transition: 0.2s ease;
+
+      &:hover {
+        color: var(--special_color);
+      }
+    }
+
+    i {
+      font-size: 20px;
+      color: var(--special_color);
+    }
+  }
+
+  .deleteOption i {
+    color: #d93025;
+  }
+}
+
+.bottom-sheet-wrapper {
+  display: flex !important;
+  align-items: flex-end !important;
+  margin: 0 !important;
+}
+
+.bottom-sheet-modal {
+  margin: 0 !important;
+  max-width: 100%;
+  width: 100%;
+  scroll-behavior: smooth;
+  display: flex !important;
+  align-items: flex-end;
+
+  .modal-content {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 20px 20px 0 0;
+    padding: 10px;
+    animation: slideUp 0.3s ease;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+}
+
+.sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    background-color: #f5f7fa;
+  }
+}
+
+.sheet-icon {
+  color: white;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background-color: var(--special_color);
+}
+
+.sheet-link {
+  color: var(--special_color);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.deleteOption {
+  .sheet-link {
+    color: #d93025;
+  }
+
+  .sheet-icon {
+    background-color: #d93025;
+  }
+}

@@ -1,0 +1,216 @@
+// =============================================================================
+//  PIXORA — SKELETON LOADERS
+// =============================================================================
+
+// Generic card skeleton
+.skeleton-card {
+  width: 300px;
+}
+
+.skeleton-image-second {
+  width: 100%;
+  height: 200px;
+  background-color: #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-text-second {
+  width: 60%;
+  height: 15px;
+  background: #ddd;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-image-second::after,
+.skeleton-text-second::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150px;
+  height: 100%;
+  width: 150px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shimmer 1.2s infinite;
+}
+
+// MyProfile skeleton
+.profile-skeleton-container {
+  .sk-btn,
+  .sk-cover,
+  .sk-avatar-circle,
+  .sk-line,
+  .sk-stat,
+  .sk-btn-manage,
+  .sk-camera-icon {
+    background: #e0e0e0;
+    animation: pulse 1.5s infinite ease-in-out;
+  }
+
+  .sk-btn {
+    width: 150px;
+    height: 40px;
+    border-radius: 50px;
+
+    &.active {
+      background: #007bff;
+      opacity: 0.6;
+    }
+  }
+
+  .sk-cover-wrapper {
+    .sk-cover {
+      width: 100%;
+      height: 280px;
+      background: #333;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .sk-camera-icon {
+      width: 40px;
+      height: 30px;
+      border-radius: 5px;
+      background: #555;
+    }
+  }
+
+  .sk-avatar-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ccc;
+    z-index: 2;
+  }
+
+  .sk-info-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    padding-top: 60px !important;
+  }
+
+  .sk-line {
+    border-radius: 10px;
+
+    &.sm {
+      width: 100px;
+      height: 15px;
+    }
+
+    &.md {
+      width: 220px;
+      height: 18px;
+    }
+  }
+
+  .sk-stat {
+    width: 80px;
+    height: 25px;
+    border-radius: 5px;
+  }
+
+  .sk-btn-manage {
+    width: 140px;
+    height: 40px;
+    border-radius: 20px;
+    border: 2px solid #e0e0e0;
+    background: transparent;
+  }
+}
+
+// Photo detail page skeleton primitives
+.skeleton-box,
+.skeleton-line,
+.skeleton-circle,
+.skeleton-btn,
+.skeleton-input,
+.skeleton-comment {
+  position: relative;
+  overflow: hidden;
+  background: #e9e9e9;
+  border-radius: 12px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    animation: skeleton-loading 1.2s infinite;
+  }
+}
+
+.skeleton-image {
+  width: 100%;
+  min-height: 500px;
+  border-radius: 20px;
+}
+
+.skeleton-list li {
+  list-style: none;
+  margin-bottom: 18px;
+}
+
+.skeleton-line {
+  height: 14px;
+  margin-bottom: 10px;
+}
+
+.skeleton-title {
+  height: 26px;
+  width: 70%;
+}
+
+.skeleton-text {
+  width: 100%;
+}
+
+.skeleton-medium {
+  width: 60%;
+}
+
+.skeleton-short {
+  width: 35%;
+}
+
+.skeleton-small {
+  width: 45%;
+}
+
+.skeleton-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.skeleton-btn {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+}
+
+.skeleton-input {
+  width: 100%;
+  height: 48px;
+  border-radius: 10px;
+}
+
+.skeleton-comment {
+  width: 100%;
+  height: 65px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+}

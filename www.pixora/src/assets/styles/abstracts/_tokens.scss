@@ -1,0 +1,48 @@
+// =============================================================================
+//  PIXORA — DESIGN TOKENS (CSS CUSTOM PROPERTIES)
+// =============================================================================
+
+:root {
+  // Brand
+  --special_color: rgb(0, 120, 255);
+  --special_dark-color: #ffffff;
+  --accent: #0078ff;
+  --like_button: red;
+  --box_shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+  // Surfaces & text
+  --bg-primary: #ffffff;
+  --bg_dark: #0f172a;
+  --text-main: #1a1a1a;
+  --card-bg: rgba(255, 255, 255, 0.8);
+
+  // Secondary navbar (.nav2)
+  --nav2-bg: #f8fafc;
+  --nav2-border: #e2e8f0;
+  --nav2-text: #1e293b;
+  --nav2-hover-bg: #eef2f6;
+
+  // Legal pages defaults (dark baseline, overridden in .legal-container light)
+  --legal-bg: #0a0f18;
+  --legal-card-bg: rgba(255, 255, 255, 0.03);
+  --legal-border: rgba(255, 255, 255, 0.05);
+  --legal-title: #ffffff;
+  --legal-text: #cbd5e1;
+  --legal-muted: #64748b;
+  --legal-sidebar-text: #94a3b8;
+  --primary-blue: rgb(0, 120, 255);
+  --sidebar-hover: rgba(59, 130, 246, 0.1);
+}
+
+.dark,
+[data-theme='dark'],
+[data-bs-theme='dark'] {
+  --bg-primary: #0f172a;
+  --text-main: #f1f5f9;
+  --card-bg: rgba(30, 41, 59, 0.85);
+
+  --nav2-bg: #162033;
+  --nav2-border: rgba(148, 163, 184, 0.15);
+  --nav2-text: #e2e8f0;
+  --nav2-hover-bg: #1e293b;
+}
