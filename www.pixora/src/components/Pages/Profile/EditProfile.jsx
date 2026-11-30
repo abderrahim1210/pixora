@@ -3,6 +3,7 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { FaTrash } from 'react-icons/fa';
 import { FaPencil } from 'react-icons/fa6';
+import { Truncate } from '../Truncate';
 
 const EditProfile = ({ user, originalUser, register, errors, openModal, handleDeleteAvatar, setEdit, handleSubmit, edit, onSubmit }) => {
     const [countries, setCountries] = useState([]);
@@ -296,25 +297,41 @@ const EditProfile = ({ user, originalUser, register, errors, openModal, handleDe
                                     <li className="list-group-item">
                                         <strong>Facebook</strong>
                                         <div className="display-div">
-                                            <p className="fc">{user.facebook}</p>
+                                            <Truncate text={user?.facebook ?? ''} maxChars={35}>
+                                                {({ text }) => (
+                                                    <p className="fc">{text}</p>
+                                                )}
+                                            </Truncate>
                                         </div>
                                     </li>
                                     <li className="list-group-item">
                                         <strong>Website</strong>
                                         <div className="display-div">
-                                            <p className="wb">{user.website}</p>
+                                            <Truncate text={user?.website ?? ''} maxChars={35}>
+                                                {({ text }) => (
+                                                    <p className="fc">{text}</p>
+                                                )}
+                                            </Truncate>
                                         </div>
                                     </li>
                                     <li className="list-group-item">
                                         <strong>X</strong>
                                         <div className="display-div">
-                                            <p className="xLink">{user.x}</p>
+                                            <Truncate text={user?.x ?? ''} maxChars={35}>
+                                                {({ text }) => (
+                                                    <p className="fc">{text}</p>
+                                                )}
+                                            </Truncate>
                                         </div>
                                     </li>
                                     <li className="list-group-item">
                                         <strong>Instagram</strong>
                                         <div className="display-div">
-                                            <p className="itgm">{user.instagram}</p>
+                                            <Truncate text={user?.instagram ?? ''} maxChars={35}>
+                                                {({ text }) => (
+                                                    <p className="fc">{text}</p>
+                                                )}
+                                            </Truncate>
                                         </div>
                                     </li>
                                 </div>
