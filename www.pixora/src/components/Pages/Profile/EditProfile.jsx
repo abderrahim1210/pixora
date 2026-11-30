@@ -119,8 +119,10 @@ const EditProfile = ({ user, originalUser, register, errors, openModal, handleDe
                                                 className="form-control"
                                                 {...register('phone', {
                                                     validate: (value) => {
-                                                        if (originalUser.phone_number && value === originalUser.phone_number) return true;
-                                                        return /^\+[1-9]\d{7,14}$/.test(value) || 'Invalid phone number'
+                                                        const v = (value ?? '').replace(/[\s-]/g, '');
+                                                        if (!v) return true;
+                                                        if (v === originalUser.phone_number) return true;
+                                                        return /^\+[1-9]\d{7,14}$/.test(v) || 'Invalid phone number (e.g. +212612345678)';
                                                     },
                                                 })}
                                                 id="userphone"

@@ -475,16 +475,20 @@ export const Photo = (props) => {
                                     }
                                     {isUser && (<button className="btn p-0 pencil-item" onClick={() => dispatch(toggleEdit("visibility"))}>{!isEdit.visibility ? (<FaPencil />) : (<FaCheck />)}</button>)}
                                 </li>
-                                <div
-                                    className="report-trigger-item d-flex align-items-center gap-2 text-danger opacity-75-hover"
-                                    onClick={() => openModal('report')}
-                                    style={{ cursor: 'pointer', transition: '0.3s' }}
-                                >
-                                    <Flag size={14} fill="currentColor" fillOpacity={0.1} />
-                                    <span className="small fw-bold text-uppercase" style={{ letterSpacing: '0.5px' }}>
-                                        Report this photo
-                                    </span>
-                                </div>
+                                {
+                                    !isUser && (
+                                        <div
+                                            className="report-trigger-item d-flex align-items-center gap-2 text-danger opacity-75-hover"
+                                            onClick={() => openModal('report')}
+                                            style={{ cursor: 'pointer', transition: '0.3s' }}
+                                        >
+                                            <Flag size={14} fill="currentColor" fillOpacity={0.1} />
+                                            <span className="small fw-bold text-uppercase" style={{ letterSpacing: '0.5px' }}>
+                                                Report this photo
+                                            </span>
+                                        </div>
+                                    )
+                                }
                                 {
                                     user?.role === 'user' && (
                                         <li>
