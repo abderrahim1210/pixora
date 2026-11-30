@@ -297,7 +297,7 @@ const EditProfile = ({ user, originalUser, register, errors, openModal, handleDe
                                     <li className="list-group-item">
                                         <strong>Facebook</strong>
                                         <div className="display-div">
-                                            <Truncate text={user?.facebook ?? ''} maxChars={35}>
+                                            <Truncate text={user?.facebook ?? ''} maxChars={25}>
                                                 {({ text }) => (
                                                     <p className="fc">{text}</p>
                                                 )}
@@ -307,9 +307,9 @@ const EditProfile = ({ user, originalUser, register, errors, openModal, handleDe
                                     <li className="list-group-item">
                                         <strong>Website</strong>
                                         <div className="display-div">
-                                            <Truncate text={user?.website ?? ''} maxChars={35}>
+                                            <Truncate text={user?.website ?? ''} maxChars={25}>
                                                 {({ text }) => (
-                                                    <p className="fc">{text}</p>
+                                                    <p className="webs">{text}</p>
                                                 )}
                                             </Truncate>
                                         </div>
@@ -317,9 +317,9 @@ const EditProfile = ({ user, originalUser, register, errors, openModal, handleDe
                                     <li className="list-group-item">
                                         <strong>X</strong>
                                         <div className="display-div">
-                                            <Truncate text={user?.x ?? ''} maxChars={35}>
+                                            <Truncate text={user?.x ?? ''} maxChars={25}>
                                                 {({ text }) => (
-                                                    <p className="fc">{text}</p>
+                                                    <p className="x">{text}</p>
                                                 )}
                                             </Truncate>
                                         </div>
@@ -327,9 +327,9 @@ const EditProfile = ({ user, originalUser, register, errors, openModal, handleDe
                                     <li className="list-group-item">
                                         <strong>Instagram</strong>
                                         <div className="display-div">
-                                            <Truncate text={user?.instagram ?? ''} maxChars={35}>
+                                            <Truncate text={user?.instagram ?? ''} maxChars={25}>
                                                 {({ text }) => (
-                                                    <p className="fc">{text}</p>
+                                                    <p className="insta">{text}</p>
                                                 )}
                                             </Truncate>
                                         </div>
