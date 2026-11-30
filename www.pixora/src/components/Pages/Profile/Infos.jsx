@@ -126,30 +126,30 @@ const Infos = ({ user, openModal, statistics, loading, photos, photosCount }) =>
                 <div className="social_media mt-2 mb-2">
                     {user.facebook && (
                         <div>
-                            <a href="" id="facebookIcon">
+                            <Link to={user.facebook} id="facebookIcon">
                                 <FaFacebook />
-                            </a>
+                            </Link>
                         </div>
                     )}
                     {user.instagram && (
                         <div>
-                            <a href="" id="instagramIcon">
+                            <Link to={user.instagram} id="instagramIcon">
                                 <FaInstagram />
-                            </a>
+                            </Link>
                         </div>
                     )}
                     {user.x && (
                         <div>
-                            <a href="" id="xIcon">
+                            <Link to={user.x} id="xIcon">
                                 <FaTwitter />
-                            </a>
+                            </Link>
                         </div>
                     )}
                     {user.website && (
                         <div>
-                            <a href="" id="webIcon">
+                            <Link to={user.website} id="webIcon">
                                 <FaGlobe />
-                            </a>
+                            </Link>
                         </div>
                     )}
                 </div>
