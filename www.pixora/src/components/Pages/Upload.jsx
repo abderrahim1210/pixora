@@ -21,6 +21,8 @@ export const Upload = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const steps = ['Get started', 'Upload', 'Details', 'Publish'];
+  const [categories, setCategories] = useState([]);
+  const [categName, setCategName] = useState('');
   const [photo, setPhoto] = useState({
     title: "",
     type: "",
@@ -120,8 +122,8 @@ export const Upload = () => {
             <div className="mb-3">
               {step === 0 && <StepZero next={next} step={step} />}
               {step === 1 && <StepTwo next={next} prev={prev} step={step} photo={photo} setPhoto={setPhoto} />}
-              {step === 2 && <StepThree next={next} prev={prev} step={step} photo={photo} setPhoto={setPhoto} />}
-              {step === 3 && <StepFour prev={prev} step={step} photo={photo} user={user} isSubmitting={isSubmitting} />}
+              {step === 2 && <StepThree next={next} prev={prev} step={step} photo={photo} setPhoto={setPhoto} categories={categories} setCategories={setCategories} />}
+              {step === 3 && <StepFour prev={prev} step={step} photo={photo} user={user} isSubmitting={isSubmitting} categories={categories} />}
               {submitError && <p className="text-danger" role="alert">{submitError}</p>}
             </div>
           </form>
@@ -133,16 +135,8 @@ export const Upload = () => {
 function StepZero({ step, next }) {
   return (
     <section className={`step ${step === 0 ? "active" : ""}`} id="step0" data-step={0}>
-      {/* <div className="welcome-card">
-        <div>
-          <AiOutlineCamera className="icon" />
-          <h2>Welcome to Pixora</h2>
-          <p>Upload your asset in minutes</p>
-        </div>
-      </div> */}
       <div className="step-one-container">
         <div className="hero-content">
-          {/* Icon Wrapper m3a Glow Effect */}
           <div className="icon-illustration">
             <div className="glass-circle">
               <FaCamera className="camera-icon" />
@@ -297,8 +291,7 @@ function StepTwo({ step, prev, next, photo, setPhoto }) {
     </>
   );
 }
-function StepThree({ step, prev, next, photo, setPhoto }) {
-  const [categories, setCategories] = useState([]);
+function StepThree({ step, prev, next, photo, setPhoto,categories,setCategories }) {
   const [galleries, setGalleries] = useState([]);
   useEffect(() => {
     try {
@@ -448,7 +441,8 @@ function StepThree({ step, prev, next, photo, setPhoto }) {
     </>
   );
 }
-function StepFour({ step, prev, photo, user, isSubmitting }) {
+function StepFour({ step, prev, photo, user, isSubmitting, categories }) {
+  const categ = categories.find(c => String(c.id) === String(photo.category))?.name;
   return (
     <>
       <section className={`step ${step === 3 ? "active" : ""}`} id="step4" data-step={4}>
@@ -490,7 +484,7 @@ function StepFour({ step, prev, photo, user, isSubmitting }) {
               {
                 photo.category && (<li className="list-group-item">
                   <span>Category</span>
-                  <strong>{photo.category}</strong>
+                  <strong>{categ}</strong>
                 </li>)
               }
               {
