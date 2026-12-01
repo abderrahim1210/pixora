@@ -248,6 +248,39 @@ export const Photo = (props) => {
         enabled: !!photo.id
     });
 
+    const [savingGalleries, setSavingGalleries] = useState(false);
+
+    const saveGalleries = async () => {
+        setSavingGalleries(true);
+        try {
+            const res = await api.post(
+                `/photo/${photo.id}/galleries`,
+                { gallery_ids: selected },
+                { withCredentials: true, withXSRFToken: true }
+            );
+
+            if (res.data.success) {
+                setPhoto((prev) => ({ ...prev, galleries: res.data.galleries }));
+                showPixoraToast(res.data.message);
+                if (isEdit.galleries) dispatch(toggleEdit("galleries"));
+                closeModal();
+            } else {
+                showPixoraToast(`Error : ${res.data.message}`);
+            }
+        } catch (err) {
+            console.error(err.response?.data);
+            showPixoraToast("Failed to update galleries");
+        } finally {
+            setSavingGalleries(false);
+        }
+    };
+
+    const cancelGalleries = () => {
+        setSelected(photo?.galleries?.map((g) => g.id) ?? []);
+        if (isEdit.galleries) dispatch(toggleEdit("galleries"));
+        closeModal();
+    };
+
     return (
         <div data-bs-page="photo">
             <Helmet>
@@ -292,36 +325,69 @@ export const Photo = (props) => {
                     <ModalTemplate show={show} closeModal={closeModal}>
                         <div className="handle">
                             <h2>Add to gallery</h2>
+
                             <div className="gallery-item new">
                                 <div className="thumb new-thumb"><FaPlus /></div>
-                                <Link to={`/${user.username}/myphotos`}>New Gallery</Link>
+                                <Link to={`/user/${user.username}/dashboard`} onClick={closeModal}>
+                                    New Gallery
+                                </Link>
                             </div>
                             <hr />
+
                             <div className="gallery-list">
-                                {
-                                    galleries.map((g) => {
-                                        const isSelected = selected.includes(g.id);
-                                        return (
-                                            <div key={g.id} onClick={() => toggleGallery(g.id)} className={`gallery-item ${isSelected ? 'selected' : ''}`}>
-                                                <div className="left">
-                                                    {
-                                                        g.photos && g.photos?.length > 0 ? (
-                                                            <>
-                                                                <img src={g.cover ?? ""} alt="" />
-                                                            </>
-                                                        ) : (<div className="no-image">
-                                                            {g.title.charAt(0)}
-                                                        </div>)
-                                                    }
-                                                    <span>{g.title}</span>
-                                                </div>
-                                                <div className={`checkbox ${isSelected ? 'checked' : ''}`}>
-                                                    {isSelected && (<div className="inner"></div>)}
-                                                </div>
+                                {galleries.length === 0 && (
+                                    <p className="text-muted">No galleries yet.</p>
+                                )}
+
+                                {galleries.map((g) => {
+                                    const isSelected = selected.includes(g.id);
+                                    const cover = g.cover || g.photos?.[0]?.filename;
+
+                                    return (
+                                        <div
+                                            key={g.id}
+                                            role="checkbox"
+                                            aria-checked={isSelected}
+                                            tabIndex={0}
+                                            onClick={() => toggleGallery(g.id)}
+                                            onKeyDown={(e) => {
+                                                if (e.key === "Enter" || e.key === " ") {
+                                                    e.preventDefault();
+                                                    toggleGallery(g.id);
+                                                }
+                                            }}
+                                            className={`gallery-item ${isSelected ? "selected" : ""}`}
+                                        >
+                                            <div className="left">
+                                                {cover ? (
+                                                    <img src={cover} alt="" />
+                                                ) : (
+                                                    <div className="no-image">
+                                                        {g.title?.charAt(0)?.toUpperCase() ?? "?"}
+                                                    </div>
+                                                )}
+                                                <span>{g.title}</span>
                                             </div>
-                                        );
-                                    })
-                                }
+
+                                            <div className={`checkbox ${isSelected ? "checked" : ""}`}>
+                                                {isSelected && <div className="inner"></div>}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                            <div className="d-flex gap-2 mt-3">
+                                <button type="button" className="btn w-50" onClick={cancelGalleries}>
+                                    Cancel
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn btn-primary w-50"
+                                    onClick={saveGalleries}
+                                    disabled={savingGalleries}
+                                >
+                                    {savingGalleries ? "Saving..." : "Save"}
+                                </button>
                             </div>
                         </div>
                     </ModalTemplate>

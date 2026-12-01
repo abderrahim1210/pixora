@@ -67,14 +67,6 @@ Route::get('/get_categories', function () {
 });
 
 
-Route::get('/get_galleries', function () {
-    $galleries = Gallery::select('id', 'title', 'description')->with(['photos:id,filename', 'user:id,username'])->where('user_id', Auth::id())->get();
-    return response()->json([
-        'success' => true,
-        'galleries' => $galleries
-    ]);
-});
-
 Route::get('/get_all_galleries', function () {
     $galleries = Gallery::with(['photos:id,filename', 'user:id,username'])->select('id', 'title', 'description', 'user_id')->get();
     return response()->json([
@@ -174,6 +166,17 @@ Route::middleware('auth:sanctum', 'CheckUserStatus')->group(function () {
     Route::post('/notifications/mark-as-read', [NotificationsController::class, 'markAsRead']);
 
     Route::post('/add_like', [LikeController::class, 'store']);
+
+    Route::get('/get_galleries', function () {
+        $galleries = Gallery::select('id', 'title', 'description')->with(['photos:id,filename', 'user:id,username'])->where('user_id', Auth::id())->get();
+        return response()->json([
+            'success' => true,
+            'galleries' => $galleries
+        ]);
+    });
+
+
+    Route::post('/photo/{id}/galleries', [Galleries::class, 'add_photo']);
 });
 
 require __DIR__ . '/auth.php';
