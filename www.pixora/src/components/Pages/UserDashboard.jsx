@@ -64,6 +64,11 @@ export const UserDashboard = () => {
       const res = await api.post('/create_gallery', { title: gallery.title, description: gallery.description }, { withCredentials: true, withXSRFToken: true });
       if (res.data.success) {
         showPixoraToast(res.data.message);
+        closeModal();
+        setGallery({
+          title: '',
+          description: '',
+        });
         setLoading(false);
       } else {
         setLoading(false);
@@ -121,7 +126,7 @@ export const UserDashboard = () => {
           </div>
         </div>
       </main>
-      <BottomNav page={'photos'} user={user} />  
+      <BottomNav page={'photos'} user={user} />
       <Footer type={"dash"} />
     </div>
   );
