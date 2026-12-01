@@ -91,25 +91,30 @@ class Home extends Controller
             ->take(20)
             ->values();
 
-        $explorePhotos = $items
-            ->whereNotIn('id', $photos->pluck('id'))
+        $feedIds = $photos->pluck('id');
+        $pool = $items->whereNotIn('id', $feedIds);
+
+        if ($pool->count() < 12) {
+            $pool = $items;
+        }
+
+        $distinctUsers = max(1, $pool->pluck('user_id')->unique()->count());
+        $cap = max(2, (int) ceil(40 / $distinctUsers));
+
+        $explorePhotos = $pool
             ->map(function ($p) use ($followedIds, $likedCategories) {
                 $ageHours = abs($p->created_at->diffInHours(now()));
                 $score = ($p->likes_count + 1) / pow($ageHours + 2, 1.5);
 
-                if ($likedCategories->contains($p->category_id)) {
-                    $score += 0.1;
-                }
-                if ($followedIds->contains($p->user_id)) {
-                    $score += 0.2;
-                }
+                if ($likedCategories->contains($p->category_id)) $score += 0.1;
+                if ($followedIds->contains($p->user_id))        $score += 0.2;
 
                 $p->score = $score;
                 return $p;
             })
             ->sortByDesc('score')
             ->groupBy('user_id')
-            ->flatMap(fn($g) => $g->take(2))
+            ->flatMap(fn($g) => $g->take($cap))
             ->sortByDesc('score')
             ->take(100)
             ->shuffle()
