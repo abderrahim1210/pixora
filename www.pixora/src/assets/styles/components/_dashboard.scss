@@ -276,17 +276,7 @@
     color: white;
     width: auto;
   }
-
-  // .nav2 {
-  //   background-color: rgba(255, 255, 255, 0.7);
-  //   backdrop-filter: blur(20px);
-  //   -webkit-backdrop-filter: blur(20px);
-  //   display: flex;
-  //   justify-content: flex-start;
-  //   align-content: center;
-  //   font-weight: 600;
-  // }
-
+  
   .nav2 .nav-link.active {
     background-color: var(--special_color);
     color: white;
@@ -674,7 +664,6 @@
       height: 100vh;
     }
 
-    // was 20px: it enlarged every input/link on the page
     .form-control,
     a {
       font-size: 16px;
@@ -817,6 +806,7 @@
 .create-gallery-modal .form-control {
   border-radius: 10px;
   padding: 10px;
+  color: #2d3436 !important;
 }
 
 .create-gallery-modal textarea {
