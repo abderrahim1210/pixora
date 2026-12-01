@@ -15,6 +15,7 @@ import Swal from 'sweetalert2';
 import { Calendar, ChevronDown, ImageIcon, Loader2, Trash2, User } from 'lucide-react';
 import { showPixoraToast } from '../../assets/js/toast';
 import moment from 'moment';
+import { slugiFy } from '../Home/Home';
 
 const GalleryPreview = () => {
     const { id } = useParams();
@@ -83,16 +84,13 @@ const GalleryPreview = () => {
                     if (user?.role === 'admin'){
                         return navigate('/galleries');
                     }else{
-                        return navigate(`/user/${user.username}/myphotos`);
+                        return navigate(`/user/${user.username}/dashboard`);
                     }
                 }
             }
         })
     }
 
-    function slugiFy(text) {
-        return text.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-");
-    }
     return (
         <div data-bs-page='gallery'>
             <Navbar />

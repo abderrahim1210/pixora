@@ -23,13 +23,12 @@ export const UserDashboard = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { show, openModal, closeModal } = useModal();
-  const [requests, setRequests] = useState([]);
-  const [myRequests, setMyRequests] = useState([]);
   const [gallery, setGallery] = useState({
     title: "",
     description: ""
   });
   useEffect(() => {
+    setLoading(true);
     api
       .get("/get_photos", {
         withCredentials: true,
@@ -41,7 +40,9 @@ export const UserDashboard = () => {
           setPhotos(res.data.photos);
           setPhotosLikes(res.data.photosLikes);
           setGalleries(res.data.galleries);
+          setLoading(false);
         } else {
+          setLoading(false);
           navigate('/login');
         }
       });
@@ -52,42 +53,6 @@ export const UserDashboard = () => {
       navigate(location.pathname, { replace: true, state: {} })
     }
   }, [location.state]);
-  function slugiFy(text) {
-    return text.toString().toLowerCase().trim().replace(/\s+/g, "-").replace(/[^\u0600-\u06FF\u0750-\u077F\w\-]+/g, "").replace(/\-\-+/g, "-").replace(/^-+|-+$/g, "");
-  }
-
-  useEffect(() => {
-    try {
-      const fetchRequests = async () => {
-        const res = await api.get('/get_requests', { withCredentials: true, withXSRFToken: true });
-        if (res.data.success) {
-          setRequests(res.data.requests);
-        }
-      }
-      fetchRequests();
-    } catch (err) {
-      console.log(err?.response?.data);
-    }
-  }, []);
-
-  useEffect(() => {
-    try {
-      const fetchMyReqs = async () => {
-        const res = await api.get('/get_my_requests', { withCredentials: true, withXSRFToken: true });
-        if (res.data.success) {
-          setMyRequests(res.data.requests);
-        } else {
-          console.log(res.data.message);
-        }
-      }
-
-      fetchMyReqs();
-    } catch (err) {
-      console.log(err?.response?.data);
-    }
-  }, []);
-
-
   const createGallery = async () => {
     const payload = {
       title: gallery.title,
@@ -149,7 +114,7 @@ export const UserDashboard = () => {
           <div className="row div">
             <TopBarPhotos />
             <div className="tab-content">
-              <ListePhotos loading={loading} photos={photos} />
+              <ListePhotos photos={photos} loading={loading} />
               <Likes photosLikes={photosLikes} loading={loading} />
               <Galleries galleries={galleries} openModal={openModal} />
             </div>

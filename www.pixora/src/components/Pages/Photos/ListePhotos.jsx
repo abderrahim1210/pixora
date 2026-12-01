@@ -17,7 +17,7 @@ const ListePhotos = ({ photos, loading }) => {
             </div>
             <div className='container-fluid'>
                 <div>
-                    {!loading ? Array(6).fill().map((_, i) => <PageSkeleton key={i} page={'photos'} />) : photos.length > 0 ? (
+                    {photos?.length === 0 ? Array(6).fill().map((_, i) => <PageSkeleton key={i} page={'photos'} />) : photos.length > 0 ? (
                         <PhotosTemplate photos={photos} />
                     ) : (
                         <EmptyContent icon={<FaCamera className="faIcon" />} text={"No photos yet — start sharing your moments!"} />

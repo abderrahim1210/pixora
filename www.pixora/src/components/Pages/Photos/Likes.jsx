@@ -4,7 +4,7 @@ import { EmptyContent } from '../EmptyContent'
 import { FaHeart } from 'react-icons/fa'
 import PageSkeleton from '../PageSkeleton'
 
-const Likes = ({ photosLikes, loading }) => {
+const Likes = ({ photosLikes }) => {
     return (
         <div className="tab-pane fade show" id="likes">
             <div className="mt-2 mb-2">
@@ -17,7 +17,7 @@ const Likes = ({ photosLikes, loading }) => {
             </div>
             <div className="container-fluid">
                 <div>
-                    {!loading ? Array(6).fill().map((_, i) => <PageSkeleton key={i} page={'photos'} />) : photosLikes.length > 0 ? (
+                    {photosLikes?.length === 0 ? Array(6).fill().map((_, i) => <PageSkeleton key={i} page={'photos'} />) : photosLikes.length > 0 ? (
                         <PhotosTemplate photos={photosLikes} />
                     ) : (
                         <EmptyContent icon={<FaHeart className="faIcon" />} text={"No photos liked yet - try again later"} />
