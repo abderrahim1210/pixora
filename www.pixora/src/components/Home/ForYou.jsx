@@ -37,11 +37,7 @@ const ForYou = ({
                 </span>
             </div>
             <div className="photos">
-                {error ? (
-                    <div className="text-center" role="alert">
-                        <p>Unable to load photos. {error.message}</p>
-                    </div>
-                ) : isLoading ? Array(4).fill().map((_, i) => <PageSkeleton key={i} page={'photos'} />) : photos.length > 0 ? photos.map((p, index) => (
+                {isLoading ? Array(4).fill().map((_, i) => <PageSkeleton key={i} page={'photos'} />) : photos.length > 0 ? photos.map((p, index) => (
                     <React.Fragment key={index}>
                         {(index + 1) % 4 === 0 && (
                             <div className="feed-break-section">

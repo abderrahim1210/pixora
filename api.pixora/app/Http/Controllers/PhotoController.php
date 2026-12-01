@@ -11,8 +11,10 @@ class PhotoController extends Controller
 {
     public function show($id)
     {
-        $user = Auth::user();
-        $photo = Photo::with(['user', 'category', 'comments.user', 'likes', 'galleries'])->withCount('likes')->find($id);
+        $user_id = Auth::guard('sanctum')->id();
+        $photo = Photo::with(['user', 'category', 'comments.user', 'galleries'])->withExists(['likes as is_liked' => function ($q) use ($user_id) {
+            $q->where('user_id', $user_id);
+        }])->withCount('likes')->find($id);
         if (!$photo) {
             return response()->json([
                 'success' => false,
@@ -23,13 +25,14 @@ class PhotoController extends Controller
         $photo->comments->each(function ($comment) {
             $comment->created_at_human = $comment->created_at->diffForHumans();
         });
-        $photo->isLiked = $user ? $photo->likes->contains('user_id', $user->id) : false;
+
+        $photo->is_liked = (bool) ($photo->is_liked ?? false);
 
         return response()->json([
             'success' => true,
             'photo' => $photo,
             'likes' => $photo->likes_count,
-            'currUser' => $user,
+            'currUser' => $user_id,
             'category' => $photo->category,
             'categories' => [],
             'comments' => $photo->comments,

@@ -49,18 +49,18 @@ const Photos = ({ p, user, slugiFy, handleLike }) => {
                             />
                         </Link>
                         <div>
-                            <a
-                                className={`likeButton ${(user && p.isLiked) ? 'active' : ''}`}
+                            <Link
+                                className={`likeButton ${(user && p.is_liked) ? 'active' : ''}`}
                                 data-photo-id={p.id}
                                 onClick={() => handleLike(p.id)}
                             >
                                 <FaHeart />{" "}
-                            </a>
-                            <a style={{ cursor: "pointer" }}>
+                            </Link>
+                            <Link style={{ cursor: "pointer" }}>
                                 <FaComment />{" "}
                                 <span>
                                 </span>
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>

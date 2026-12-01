@@ -214,7 +214,7 @@ CREATE TABLE `photos` (
   `type` varchar(10) DEFAULT NULL,
   `filename` varchar(255) NOT NULL,
   `visibility` enum('public','private') DEFAULT 'public',
-  `isLiked` tinyint(1) DEFAULT 0,
+  `is_liked` tinyint(1) DEFAULT 0,
   `location` varchar(455) DEFAULT NULL,
   `upload_date` timestamp NOT NULL DEFAULT current_timestamp(),
   `width` int(11) DEFAULT NULL,
@@ -230,7 +230,7 @@ CREATE TABLE `photos` (
 -- Dumping data for table `photos`
 --
 
-INSERT INTO `photos` (`id`, `user_id`, `category_id`, `title`, `description`, `type`, `filename`, `visibility`, `isLiked`, `location`, `upload_date`, `width`, `height`, `ratio`, `size`, `orientation`, `tags`, `status`) VALUES
+INSERT INTO `photos` (`id`, `user_id`, `category_id`, `title`, `description`, `type`, `filename`, `visibility`, `is_liked`, `location`, `upload_date`, `width`, `height`, `ratio`, `size`, `orientation`, `tags`, `status`) VALUES
 (1, 1, 1, 'Brown Bears', 'Brown Bear is a hard bear between bears', NULL, 'wallhaven-0jwz3q.webp', 'public', 0, NULL, '2025-10-21 19:11:18', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (14, 1, 3, 'Sad bear', 'Brown bear', NULL, 'wallhaven-j8k9qm.webp', 'public', 0, NULL, '2025-10-23 17:22:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (15, 1, 3, 'Cyclops', 'Cyclops book', NULL, 'thumb-1920-578128.webp', 'public', 0, 'Casablanca', '2025-10-23 18:39:47', NULL, NULL, NULL, NULL, NULL, NULL, NULL),

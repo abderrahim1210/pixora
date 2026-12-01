@@ -52,13 +52,13 @@ class LikeController extends Controller
         $check = Like::with('photo')->where('user_id', $user->id)->where('photo_id', $id)->first();
         if ($check !== null) {
             $check->delete();
-            $photo->isLiked = false;
+            $photo->is_liked = false;
         } else {
             Like::create([
                 'user_id' => $user->id,
                 'photo_id' => $id
             ]);
-            $photo->isLiked = true;
+            $photo->is_liked = true;
             try {
                 $photoOwner = $photo->user;
 

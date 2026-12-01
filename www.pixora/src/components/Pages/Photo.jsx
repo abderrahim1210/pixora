@@ -46,7 +46,7 @@ export const Photo = (props) => {
     const [loading, setLoading] = useState(true);
     const [comments, setComments] = useState([]);
     const { user } = useAuth();
-    const [liked, setLiked] = useState(photo?.isLiked);
+    const [liked, setLiked] = useState(photo?.is_liked);
     const isUser = user?.id === photo?.user_id;
     const { fields, isEdit, dirty } = useSelector(state => state.photo);
     const dispatch = useDispatch();
@@ -85,7 +85,7 @@ export const Photo = (props) => {
             const res = await api.post("/add_like", { photo_id: photoid }, { withCredentials: true, withXSRFToken: true });
             if (res.data.success) {
                 setPhoto((prevPhoto) =>
-                    ({ ...prevPhoto, isLiked: !prevPhoto.isLiked, totalLikes: res.data.totalLikes })
+                    ({ ...prevPhoto, is_liked: !prevPhoto.is_liked, totalLikes: res.data.totalLikes })
                 );
 
             }
@@ -383,8 +383,8 @@ export const Photo = (props) => {
                         <div className="details-panel">
                             <div className="socialActions">
                                 <div>
-                                    <a className={`likeButton ${liked || photo?.isLiked ? 'active' : ''}`} style={{ cursor: "pointer" }} onClick={() => handleLike(photo.id)} data-photo-id={photo?.id}>
-                                        {liked || photo.isLiked ? <FaHeart size={20} /> : <FiHeart size={20} />}
+                                    <a className={`likeButton ${liked || photo?.is_liked ? 'active' : ''}`} style={{ cursor: "pointer" }} onClick={() => handleLike(photo.id)} data-photo-id={photo?.id}>
+                                        {liked || photo.is_liked ? <FaHeart size={20} /> : <FiHeart size={20} />}
                                     </a>
                                 </div>
                                 <div>

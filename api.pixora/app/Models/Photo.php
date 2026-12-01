@@ -54,4 +54,6 @@ class Photo extends Model
 
         return asset('storage/photos/' . $this->filename);
     }
+
+    protected $casts = ['is_liked' => 'boolean'];
 }

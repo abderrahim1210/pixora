@@ -141,8 +141,8 @@ export const Home = () => {
         p.id === photoid
           ? {
             ...p,
-            isLiked: !p.isLiked,
-            totalLikes: p.isLiked ? (p.totalLikes - 1) : (p.totalLikes + 1)
+            is_liked: !p.is_liked,
+            totalLikes: p.is_liked ? (p.totalLikes - 1) : (p.totalLikes + 1)
           }
           : p
       );

@@ -58,9 +58,6 @@ Route::get('/user', function (Request $request) {
 
 Route::get('/homepage', [Home::class, 'getAllPhotos'])->name('home');
 
-Route::post('/add_like', [LikeController::class, 'store']);
-
-
 Route::get('/get_categories', function () {
     $categs = Category::select('id', 'name')->get();
     return response()->json([
@@ -102,8 +99,8 @@ Route::post('/send_link_email', [ForgotPasswordController::class, 'sendLinkEmail
 
 Route::post('/reset_password', [NewPasswordController::class, 'store']);
 
-Route::get('/photo/{id}', [PhotoController::class, 'show'])->name('photo');
 
+Route::get('/photo/{id}', [PhotoController::class, 'show'])->name('photo');
 Route::get('/photos_like_original', [PhotosLikeOriginal::class, 'GetPhotos']);
 
 Route::get('/get_follows_liste', [GetFollowsListe::class, 'getFollows']);
@@ -176,6 +173,7 @@ Route::middleware('auth:sanctum', 'CheckUserStatus')->group(function () {
 
     Route::post('/notifications/mark-as-read', [NotificationsController::class, 'markAsRead']);
 
+    Route::post('/add_like', [LikeController::class, 'store']);
 });
 
 require __DIR__ . '/auth.php';
