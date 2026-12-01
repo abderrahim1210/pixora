@@ -1,18 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Navbar } from "./Layouts/Navbar";
 import { api } from '../utils/api';
-import { FaCamera, FaEdit, FaHeart, FaPlus } from "react-icons/fa";
-import { MdPhotoLibrary } from "react-icons/md";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthProvider";
-import { notyf } from "../../assets/js/notyf";
-import PageSkeleton from "./PageSkeleton";
-import PhotosTemplate from "./Templates/PhotosTemplate";
-import { EmptyContent } from "./EmptyContent";
 import { Footer } from "./Layouts/Footer";
 import { useModal } from "../context/ModalProvider";
 import ModalTemplate from "./Templates/ModalTemplate";
-import GalleriesTemplate from "./Templates/GalleriesTemplate";
 import TopBarPhotos from "./Photos/TopBarPhotos";
 import ListePhotos from "./Photos/ListePhotos";
 import Likes from "./Photos/Likes";
@@ -48,7 +41,6 @@ export const UserDashboard = () => {
           setPhotos(res.data.photos);
           setPhotosLikes(res.data.photosLikes);
           setGalleries(res.data.galleries);
-          setLoading(true);
         } else {
           navigate('/login');
         }
@@ -102,15 +94,18 @@ export const UserDashboard = () => {
       description: gallery.description,
       user_id: user?.id
     }
-
+    setLoading(true);
     try {
       const res = await api.post('/create_gallery', { title: gallery.title, description: gallery.description }, { withCredentials: true, withXSRFToken: true });
       if (res.data.success) {
         showPixoraToast(res.data.message);
+        setLoading(false);
       } else {
+        setLoading(false);
         showPixoraToast(`Error : ${res.data.message}`);
       }
     } catch (err) {
+      setLoading(false);
       console.log(err.response?.data?.message)
     }
   }
@@ -142,7 +137,7 @@ export const UserDashboard = () => {
                   Cancel
                 </button>
                 <button className="btn btn-primary custom-submit" onClick={createGallery}>
-                  Create
+                  {loading ? 'Creating ...' : 'Create'}
                 </button>
               </div>
             </div>

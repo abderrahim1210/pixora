@@ -126,7 +126,7 @@ const GalleryPreview = () => {
                                             </div>
 
                                             {
-                                                user?.id === gallery?.user_id || user?.role === 'admin' && (
+                                                (user?.id === gallery?.user_id || user?.role === 'admin') && (
                                                     <div className="action-section">
                                                         <button className="btn-delete-minimal" title="Delete Gallery" onClick={deleteGallery}>
                                                             <Trash2 size={20} />
