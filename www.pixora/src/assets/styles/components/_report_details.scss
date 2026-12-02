@@ -1,5 +1,7 @@
 .report-details-page {
     max-width: 1200px;
+    width: calc(100% - 32px);
+    box-sizing: border-box;
     margin: 40px auto;
     padding: 30px;
     border-radius: 30px;
@@ -7,8 +9,10 @@
 
     .details-header {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
+        gap: 12px;
         margin-bottom: 30px;
 
         .back-btn {
@@ -38,7 +42,7 @@
 
     .details-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 40px;
 
         @media (max-width: 900px) {
@@ -47,11 +51,14 @@
     }
 
     .info-section {
+        min-width: 0;
+
         .reason-title {
             font-size: 2rem;
             font-weight: 900;
             color: #1e293b;
             margin: 10px 0;
+            overflow-wrap: anywhere;
         }
 
         .full-description {
@@ -62,15 +69,18 @@
             padding: 20px;
             border-radius: 16px;
             border: 1px solid #e2e8f0;
+            overflow-wrap: anywhere;
         }
 
         .involved-parties {
             display: flex;
+            flex-wrap: wrap;
             gap: 20px;
             margin: 30px 0;
 
             .party-card {
                 flex: 1;
+                min-width: 0;
                 padding: 15px;
                 background: white;
                 border-radius: 16px;
@@ -89,9 +99,14 @@
                     gap: 12px;
                     margin-top: 10px;
 
+                    > div:last-child {
+                        min-width: 0;
+                    }
+
                     .mini-avatar {
                         width: 35px;
                         height: 35px;
+                        flex: 0 0 35px;
                         border-radius: 10px;
                         background: #f1f5f9;
                         display: flex;
@@ -103,12 +118,14 @@
                     .name {
                         font-size: 0.9rem;
                         font-weight: 700;
+                        overflow-wrap: anywhere;
                     }
 
                     .date,
                     .id {
                         font-size: 0.75rem;
                         color: #94a3b8;
+                        overflow-wrap: anywhere;
                     }
                 }
             }
@@ -163,12 +180,15 @@
     }
 
     .preview-section {
+        min-width: 0;
+
         .preview-card {
             background: #0f172a; // Dark preview for photos
             border-radius: 24px;
             padding: 10px;
             color: white;
             overflow: hidden;
+            min-width: 0;
 
             .preview-header {
                 padding: 15px;
@@ -186,6 +206,8 @@
 
                 img {
                     max-width: 100%;
+                    height: auto;
+                    object-fit: contain;
                     border-radius: 14px;
                 }
 
@@ -197,6 +219,7 @@
                         font-size: 1.2rem;
                         font-style: italic;
                         color: #e2e8f0;
+                        overflow-wrap: anywhere;
                     }
                 }
 
@@ -204,6 +227,59 @@
                     margin-top: 15px;
                     color: #475569;
                     font-size: 0.8rem;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        margin: 20px auto;
+        padding: 16px;
+        border-radius: 20px;
+
+        .details-header {
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .details-grid {
+            gap: 24px;
+        }
+
+        .info-section {
+            .reason-title {
+                font-size: 1.5rem;
+            }
+
+            .full-description {
+                padding: 16px;
+                font-size: 1rem;
+            }
+
+            .involved-parties {
+                flex-direction: column;
+                gap: 12px;
+                margin: 20px 0;
+            }
+
+            .action-footer .admin-btn {
+                flex: 1 1 100%;
+                justify-content: center;
+            }
+        }
+
+        .preview-section .preview-card {
+            border-radius: 18px;
+
+            .preview-container {
+                min-height: 220px;
+
+                &.comment-preview {
+                    padding: 20px;
+
+                    .comment-text {
+                        font-size: 1rem;
+                    }
                 }
             }
         }
