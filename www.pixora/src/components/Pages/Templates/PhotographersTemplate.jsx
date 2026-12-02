@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import Avatar from '../Avatar';
 
 const PhotographersTemplate = ({ photographers }) => {
     const navigate = useNavigate();
@@ -8,15 +9,10 @@ const PhotographersTemplate = ({ photographers }) => {
             <div className="card photographers" key={u.id}>
                 <div className="card-body">
                     <div className="mt-3 mb-3">
-                        <img
-                            src={`${u.photo_profile
-                                ? u.photo_profile
-                                : "/outils/pngs/useracc2.webp"
-                                }`}
-                            id="imgAcc"
-                            width="100px"
-                            height="auto"
+                        <Avatar
+                            src={u.photo_profile || "/outils/pngs/useracc2.webp"}
                             alt={u.username}
+                            size={100}
                         />
                     </div>
                     <div className="mt-3 mb-3">
