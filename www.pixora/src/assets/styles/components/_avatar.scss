@@ -3,31 +3,35 @@
 // =============================================================================
 
 [data-bs-page='avatar'] {
+  // Keep the avatar wrapper from stretching its circular frame.
+  display: inline-block;
+  line-height: 0;
+
+  // Use the prop-sized square as the only clipping frame.
   .avatar-container {
     position: relative;
     flex: 0 0 auto;
     overflow: hidden;
     border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    display: block;
   }
 
-  .avatar-img {
+  // Pin the image to the frame and override global image sizing rules.
+  .avatar-container .avatar-img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    display: block;
+    max-width: none;
     object-fit: cover;
+    object-position: center;
+    display: block;
     transition: opacity 0.3s ease;
 
-    &.rounded {
-      border-radius: 50% !important;
-    }
-
-    &.hide {
-      opacity: 0;
-    }
-
-    &.show {
-      opacity: 1;
-    }
+    &.rounded { border-radius: 50%; }
+    &.hide { opacity: 0; }
+    &.show { opacity: 1; }
   }
 
   .skeleton {
