@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Navbar } from "./Layouts/Navbar";
 import { api } from '../utils/api';
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthProvider";
 import { Footer } from "./Layouts/Footer";
 import { useModal } from "../context/ModalProvider";
@@ -79,7 +79,7 @@ export const UserDashboard = () => {
       console.log(err.response?.data?.message)
     }
   }
-  if (user?.role === "admin") return navigate(`/user/${user?.username}/myprofile`);
+  if (user?.role === "admin") return <Navigate to={`/user/${user?.username}/myprofile`} replace />;
   return (
     <div data-bs-page="myphotos">
       <Helmet>
