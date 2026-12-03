@@ -79,7 +79,7 @@ export const UserDashboard = () => {
       console.log(err.response?.data?.message)
     }
   }
-  if (user?.role === "admin") return navigate(`/user/${user?.username}/dashboard`);
+  if (user?.role === "admin") return navigate(`/user/${user?.username}/myprofile`);
   return (
     <div data-bs-page="myphotos">
       <Helmet>
