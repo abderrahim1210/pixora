@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { api } from '../utils/api';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from "../context/AuthProvider";
 import LightBox from 'yet-another-react-lightbox';
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
@@ -97,7 +97,9 @@ export const Upload = () => {
     }
   }
 
-  if (!user) return navigate('/login');
+  if (!user) return <Navigate to={'/login'} replace />;
+
+  if (user?.role === 'admin') return <Navigate to={'/'} replace />;
 
   return (
     <div data-bs-page="upload">
